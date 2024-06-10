@@ -1,0 +1,81 @@
+## How to Contribute
+
+Contributing to open-source projects is a rewarding way to give back to the community while enhancing your skills. Here's how you can get started:
+
+1. **Fork the Repository**: Visit the project's GitHub page and click on the 'Fork' button at the top right corner. This creates a copy of the repository in your GitHub account.
+2. **Clone the Repository**: Clone the forked repository to your local machine using Git. Open your terminal or command prompt and run:
+   ```bash
+   git clone https://github.com/DefinetlyNotAI/Logicytics.git
+   ```
+3. **Create a New Branch**: It's good practice to create a new branch for your changes. This keeps the main branch clean and makes merging easier. Run:
+   ```bash
+   git checkout -b feature/your-feature-description
+   ```
+   Replace `your-feature-description` with your feature description.
+
+4. **Make Your Changes**: Navigate through the files and make your contributions. Remember to adhere to the project's coding standards and practices outlined below.
+
+5. **Commit Your Changes**: After making your changes, stage them for commit. Then, commit with a meaningful message:
+   ```bash
+   git add.
+   git commit -m "Your descriptive commit message"
+   ```
+
+6. **Push Your Changes**: Push your committed changes to your forked repository on GitHub:
+   ```bash
+   git push origin feature/your-feature-description
+   ```
+
+7. **Open a Pull Request (PR)**: Go to your forked repository on GitHub, switch to your feature branch, and click 'New pull request'. Fill out the form, describing your changes and why they should be included. Submit the PR for review.
+
+## Contributors
+
+Contributors play a vital role in the growth and success of open-source projects. They come in various forms, each contributing uniquely:
+
+### Functionality Adders
+
+These contributors introduce new features and functionalities to the project. Their work expands the capabilities of the software, often requiring deep understanding and innovative thinking.
+
+### Code Cleaners
+
+Code cleaners focus on improving the existing codebase. They ensure the code is efficient, readable, and adheres to best practices. This might involve refactoring, optimizing performance, or simplifying complex logic.
+
+### QoL Enhancers
+
+Quality of Life (QoL) enhancers improve the usability and enjoyment of the software without necessarily adding new features. This could include UI improvements, documentation updates, or bug fixes that significantly impact user experience.
+
+## Basic Code Practices
+
+When contributing code, it's crucial to maintain consistency and readability. Here are some key practices:
+
+- **Coding Style**: Align your code with the project's established coding style. This might involve consistent indentation, naming conventions, and more.
+- **Docstrings and Comments**: Include comprehensive docstrings for functions and classes, explaining their purpose, parameters, and return values. Use comments sparingly to explain why certain decisions were made.
+- **Functions and Modularity**: Break down your code into reusable functions and modules. This enhances readability and maintainability.
+
+## File Adding
+
+When adding new files to the project, consider the following guidelines:
+
+- **Language Preference**: Prefer Python, Batch, or PowerShell for compatibility and ease of maintenance. However, if another language is necessary, ensure it's well-documented and easily maintainable.
+- **File Naming and Organization**: Follow the project's directory structure and naming conventions. Organize files logically to facilitate easy navigation and understanding.
+
+## Printing Rules
+
+Consistent logging and output formatting are essential for debugging and monitoring. Here are the rules:
+
+- **Python Users**: Utilize `colorlog` for coloured output and structured logging. Avoid using `print()` directly; reserve it for newline characters.
+- **Other Languages**: Start messages with appropriate keywords (`INFO`, `WARNING`, `ERROR`) followed by the message. For example, `"INFO Your Message"`.
+
+## Credits
+
+Acknowledge your contributions appropriately in the `CREDITS.md` file. Use the following template:
+
+```markdown
+### File-Created by Your-Username
+What you did, created, removed, or refactored.
+- [Your GitHub Username](Your GitHub Link)
+```
+
+This ensures proper attribution and recognition for your efforts.
+
+By following these guidelines and practices, you can effectively contribute to open-source projects, enhancing both your skills and the broader community's knowledge and tools.
