@@ -59,12 +59,104 @@ When adding new files to the project, consider the following guidelines:
 - **Language Preference**: Prefer Python, Batch, or PowerShell for compatibility and ease of maintenance. However, if another language is necessary, ensure it's well-documented and easily maintainable.
 - **File Naming and Organization**: Follow the project's directory structure and naming conventions. Organize files logically to facilitate easy navigation and understanding.
 
-## Printing Rules
+## Coding Rules
+
+### Printing Rules
 
 Consistent logging and output formatting are essential for debugging and monitoring. Here are the rules:
 
 - **Python Users**: Utilize `colorlog` for coloured output and structured logging. Avoid using `print()` directly; reserve it for newline characters.
 - **Other Languages**: Start messages with appropriate keywords (`INFO`, `WARNING`, `ERROR`) followed by the message. For example, `"INFO Your Message"`.
+
+### Crash Report
+
+Incorporate a crash mechanism, if a fatal error does occur, make it open `Crash_Reporter.py` with the following code incorporated
+
+```python
+import os
+import subprocess
+
+def crash(error_id, function_no):
+    # Ensure error_id and function_no are strings
+    error_id = str(error_id)
+    function_no = str(function_no)
+
+    # Prepare the data to write to the temporary files
+    script_name = os.path.basename(__file__)
+    language = os.path.splitext(__file__)[1][1:]  # Extracting the language part
+
+    # Write the name of the placeholder script to the temporary file
+    with open("flag.temp", 'w') as f:
+        f.write(script_name)
+
+    # Write the error message to the temporary file
+    with open("error.temp", 'w') as f:
+        f.write(error_id)
+
+    # Write the name of the placeholder function to the temporary file
+    with open("function.temp", 'w') as f:
+        f.write(function_no)
+
+    # Write the name of the placeholder language to the temporary file
+    with open("language.temp", 'w') as f:
+        f.write(language)
+
+    # Get the path of the current script
+    script_path = __file__
+
+    # Open Crash_Reporter.py in a new shell window
+    # Note: This command works for Command Prompt. Adjust according to your needs.
+    subprocess.run(['cmd', '/k', 'start', "Crash_Reporter.py"])
+```
+
+Where now you may incorporate into any catched error the following line `crash("error_id", "function_no")` replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in.
+
+Note this example is for python, You are required to use this feature for whatever language you are using, here are examples for PowerShell:-
+
+```powershell
+function crash {
+    param (
+        [Parameter(Mandatory=$true)]
+        [string]$FlagContent,
+
+        [Parameter(Mandatory=$true)]
+        [string]$ErrorContent,
+
+        [Parameter(Mandatory=$true)]
+        [string]$FunctionContent
+    )
+
+    # Function to create a temporary file with user-specified content
+    function CreateTempFile($fileName, $content) {
+        # Check if the file already exists
+        if (Test-Path $fileName) {
+            Remove-Item $fileName
+        }
+
+        # Create the file and set its content
+        Set-Content -Path $fileName -Value $content
+    }
+
+    # Function to execute the Crash_Reporter.py script
+    function RunCrashReporter() {
+        # Ensure the path to Crash_Reporter.py is correct. Adjust as necessary.
+        & ".\Crash_Reporter.py"
+    }
+
+    # Create the temporary files
+    CreateTempFile -fileName "flag.temp" -content $FlagContent
+    CreateTempFile -fileName "error.temp" -content $ErrorContent
+    CreateTempFile -fileName "function.temp" -content $FunctionContent
+    CreateTempFile -fileName "language.temp" -content "PS1."
+
+    # Now, run the Crash_Reporter.py script
+    RunCrashReporter
+}
+```
+Where now you may incorporate into any catched error the following line `crash -FlagContent "Name Of The file" -ErrorContent "Error ID" -FunctionContent "Functions Line of Code"`
+
+
+The only language allowed to not include this crash reporting functionality is BATCH.
 
 ## Credits
 
