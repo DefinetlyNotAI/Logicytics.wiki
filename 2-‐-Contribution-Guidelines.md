@@ -86,7 +86,7 @@ Incorporate a crash mechanism, if a fatal error does occur, make it open `Crash_
 import os
 import subprocess
 
-def crash(error_id, function_no):
+def crash(error_id, function_no, crash):
     # Ensure error_id and function_no are strings
     error_id = str(error_id)
     function_no = str(function_no)
@@ -111,15 +111,16 @@ def crash(error_id, function_no):
     with open("language.temp", 'w') as f:
         f.write(language)
 
-    # Get the path of the current script
-    script_path = __file__
+    # Write the name of the placeholder language to the temporary file
+    with open("crash.temp", 'w') as f:
+        f.write(crash)
 
     # Open Crash_Reporter.py in a new shell window
     # Note: This command works for Command Prompt. Adjust according to your needs.
     subprocess.run(['cmd', '/k', 'start', "Crash_Reporter.py"])
 ```
 
-Where now you may incorporate into any caught error the following line `crash("error_id", "function_no")` replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in.
+Where now you may incorporate into any caught error the following line `crash("error_id", "function_no", "crash")` replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in, and usually replace `crash` with `""` unless you want to open a GUI error where you place `crash` as `1`.
 
 #### PowerShell Crash Reporting Mechanism
 
@@ -160,6 +161,7 @@ function crash {
     CreateTempFile -fileName "error.temp" -content $ErrorContent
     CreateTempFile -fileName "function.temp" -content $FunctionContent
     CreateTempFile -fileName "language.temp" -content "PS1."
+    CreateTempFile -fileName "crash.temp" -content $CrashContent
 
     # Now, run the Crash_Reporter.py script
     RunCrashReporter
@@ -167,7 +169,7 @@ function crash {
 ```
 
 Where now you may incorporate into any caught error with the following line
-`crash -FlagContent "Name Of The file" -ErrorContent "Error ID" -FunctionContent "Functions Line of Code"`
+`crash -FlagContent "Name Of The file" -ErrorContent "Error ID" -FunctionContent "Functions Line of Code -CrashContent "Either nothing or 1 to open a GUI error message"`
 
 
 # Credits
