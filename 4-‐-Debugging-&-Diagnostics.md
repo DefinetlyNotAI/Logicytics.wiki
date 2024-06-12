@@ -28,5 +28,51 @@ The debugger component is a powerful tool for analysing the state of a program a
 * Error: Basic error message given a preset
 * Language: File abbreviation type (eg; py, css, html)
 
+## Error Codes
+
+Use these as codes when you want to call up `Crash_Reporter.py` (for the `error.temp` file)
+
+```markdown
+Arithmetic Errors = AE
+Buffer Errors = BE
+Lookup Errors = LE
+Memory Errors = ME
+Name Errors = NE
+Reference Errors = RFE
+Syntax Errors = SNE
+System Errors = SYE
+Type Error = TE
+Value Error = VE
+Overflow Error = OE
+Recursion Error = RCE
+Runtime Error = RNE
+Attribute Error = AE
+EOF Error = EE
+Import Error = IPE
+Module Not Found Error = MNF
+Unbound Local Error = ULE
+Indentation Error = IDE
+Tab Error = TE
+Key Error = KE
+Index Error = IDX
+Stop Iteration = SI
+Generator Exit = GNE
+System Exit = SE
+OS Error = OSE
+Environment Error = EVE
+IO Error = IOE
+Not A Directory Error = NAD
+Permission Error = PE
+File Not Found Error = FNF
+Blocking IO Error = BIE
+Broken Pipe Error = BPE
+Child Process Error = CPE
+Connection Error = CE
+Timeout Error = TE
+HTTP Error = HTP
+URL Error = URL
+Other Generic Error = OGE
+```
+
 ## Conclusion
 The "Logicytics" toolset appears to be a comprehensive suite for debugging and error checking, offering a range of features to assist developers in identifying and resolving issues efficiently. By leveraging live feedback, detailed crash reports, enhanced debug modes, and thorough debugger capabilities, developers can significantly improve the quality and reliability of their applications.
