@@ -9,7 +9,6 @@ Crash reports are generated when a program encounters a critical error that caus
 - **Title**: A brief summary of the incident.
 - **Process that Crashed**: The specific component or module that encountered the error.
 - **Error Message from Logger**: Detailed text describing the nature of the error.
-- **Error Type** (Exception Rule Type): The category of the error, such as a segmentation fault or null pointer exception.
 - **Error Code**: The code number assigned to this crash.
 - **Raw Error** (if available): Unprocessed data related to the error, which can be invaluable for diagnosing complex issues.
 
