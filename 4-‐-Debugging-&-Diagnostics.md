@@ -28,7 +28,7 @@ The debugger component is a powerful tool for analysing the state of a program a
 * Error: Basic error message given a preset
 * Language: File abbreviation type (eg; py, css, html)
 
-## Error Codes
+### Error Codes
 
 Use these as codes when you want to call up `Crash_Reporter.py` (for the `error.temp` file)
 
