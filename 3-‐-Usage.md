@@ -56,6 +56,10 @@ This command would run the setup process before executing the main functionality
 
 - **--bios**: Performs a reboot with BIOS-level instructions, typically for advanced troubleshooting or configuration.
 
+- **--mods**: Runs every file in the CODE directory, useful for testing out locally developed scripts.
+
+- **--dev**: Runs scripts that are only used for development purposes. These are for contributors only, these include registering new files, etc.
+        
 #### Flag Compatibility
 
 Some flags are mutually exclusive, meaning they cannot be used together. For instance, using both `--mini-log` and `--silent` simultaneously would result in an error, as both aim to control logging behaviour. Always ensure that your chosen flags are compatible to avoid conflicts.
@@ -79,6 +83,9 @@ Several pairs of flags are incompatible, meaning they cannot be used together in
 - `('bios', 'silent')`: Mixing these would prevent the display of BIOS-level instructions while attempting silence.
 - `('debug', 'silent')`: Debugging and silencing are opposing actions, hence they cannot coexist.
 - `('debug', 'mini_log')`: Similar to the debug and silent flags, combining debug with mini-log contradicts the intent to reduce verbosity.
+- `('dev', 'silent'): Mixing these would prevent the display of DEV-level instructions while attempting silence.
+- `('dev', 'mini_log'): Mixing these would prevent the display of DEV-level instructions while attempting partial silence.
+
 
 #### Run Flags Restriction
 
@@ -98,6 +105,8 @@ Only one run flag is permitted per execution. This means you must choose exactly
 - `restore`
 - `update`
 - `extra`
+- `mods`
+- `dev`
 
 Choosing multiple run flags will result in an error, emphasizing the need for specificity in how you wish to execute the script.
 
