@@ -44,6 +44,8 @@ Code cleaners focus on improving the existing codebase. They ensure the code is 
 
 Quality of Life (QoL) enhancers improve the usability and enjoyment of the software without necessarily adding new features. This could include UI improvements, documentation updates, or bug fixes that significantly impact user experience.
 
+## Bug Hunters
+
 # Basic Code Practices
 
 When contributing code, it's crucial to maintain consistency and readability. Here are some key practices:
@@ -68,25 +70,18 @@ Consistent logging and output formatting are essential for debugging and monitor
 - **Python Users**: Utilize `colorlog` for coloured output and structured logging. Avoid using `print()` directly; reserve it for newline characters.
 - **Other Languages**: Start messages with appropriate keywords (`INFO`, `WARNING`, `ERROR`) followed by the message. For example, `"INFO Your Message"`.
 
-## Crash Report
-To incorporate the crash reporting mechanism into a markdown document with a dropdown menu, you would typically need to use HTML within the markdown since markdown itself doesn't support interactive elements like dropdown menus directly. However, since you specified not to change anything and to put the code in a dropdown (md), I'll guide you through creating a static representation that mimics a dropdown structure using markdown syntax, which will display the crash reporting mechanism codes side by side for comparison across languages.
+## Crash Reporting Mechanism
 
-Given the constraints, here's how you can represent the crash reporting mechanisms for Python and PowerShell in a markdown document, simulating a dropdown effect by listing them sequentially:
-
-
-### Crash Reporting Mechanism
-
-Below are the crash reporting mechanisms for Python and PowerShell. Select the appropriate section based on the language you are using.
+Below are the crash reporting mechanisms for Python and PowerShell. Select the appropriate section based on the language you are using, you may need to develop your own function for other languages for this specific user-case.
 
 #### Python Crash Reporting Mechanism
-
-Incorporate a crash mechanism, if a fatal error does occur, make it open `Crash_Reporter.py` with the following code incorporated:
 
 ```python
 import os
 import subprocess
 
-def crash(error_id, function_no, crash):
+
+def crash(error_id, function_no, error_content, type):
     # Ensure error_id and function_no are strings
     error_id = str(error_id)
     function_no = str(function_no)
@@ -111,65 +106,91 @@ def crash(error_id, function_no, crash):
     with open("language.temp", 'w') as f:
         f.write(language)
 
-    # Write the name of the placeholder language to the temporary file
-    with open("crash.temp", 'w') as f:
-        f.write(crash)
+    # Write the name of the placeholder crash to the temporary file
+    with open("error_data.temp", 'w') as f:
+        f.write(error_content)
+
+    with open("type.temp", 'w') as f:
+        f.write(type)
 
     # Open Crash_Reporter.py in a new shell window
     # Note: This command works for Command Prompt. Adjust according to your needs.
-    subprocess.run(['cmd', '/k', 'start', "Crash_Reporter.py"])
+    process = subprocess.Popen(r'powershell.exe -Command "& .\Crash_Reporter.py"', shell=True,  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    for line in iter(process.stdout.readline, b''):
+        decoded_line = line.decode('utf-8').strip()
+        print(decoded_line)
+    # Wait for the process to finish and get the final output/error
+    stdout, _ = process.communicate()
+    # Decode the output from bytes to string
+    stdout = stdout.decode('utf-8') if stdout else ""
+    print(stdout)
+
 ```
 
-Where now you may incorporate into any caught error the following line `crash("error_id", "function_no", "crash")` replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in, and usually replace `crash` with `""` unless you want to open a GUI error where you place `crash` as `1`.
+Where now you may incorporate into any caught error the following line `crash("error_id", "function_no", "crash_msg", "crash_type")` replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in (including the key word fun# in it), and replace `crash_msg` with your error message (usually the raw error data that was caught) and finally replace `crash_type` with either `crash` or `error` depending if you want to register it as a crash or not, do note crashes will open a error screen.
 
 #### PowerShell Crash Reporting Mechanism
 
-Here are examples for PowerShell:
-
 ```powershell
-function crash {
-    param (
-        [Parameter(Mandatory=$true)]
-        [string]$FlagContent,
-
-        [Parameter(Mandatory=$true)]
+function Invoke-CrashReport {
+    param(
+        [string]$ErrorId,
+        [string]$FunctionNo,
         [string]$ErrorContent,
-
-        [Parameter(Mandatory=$true)]
-        [string]$FunctionContent
+        [string]$Type
     )
 
-    # Function to create a temporary file with user-specified content
-    function CreateTempFile($fileName, $content) {
-        # Check if the file already exists
-        if (Test-Path $fileName) {
-            Remove-Item $fileName
-        }
+    # Prepare the data to write to the temporary files
+    $ScriptName = Split-Path -Leaf $PSCommandPath
+    $Language = "ps1" # Since this is a PowerShell script, the language is PowerShell
 
-        # Create the file and set its content
-        Set-Content -Path $fileName -Value $content
+    # Write the name of the placeholder script to the temporary file
+    Set-Content -Path "flag.temp" -Value $ScriptName
+
+    # Write the error message to the temporary file
+    Set-Content -Path "error.temp" -Value $ErrorId
+
+    # Write the name of the placeholder function to the temporary file
+    Set-Content -Path "function.temp" -Value $FunctionNo
+
+    # Write the name of the placeholder language to the temporary file
+    Set-Content -Path "language.temp" -Value $Language
+
+    # Write the name of the placeholder crash to the temporary file
+    Set-Content -Path "error_data.temp" -Value $ErrorContent
+
+    # Write the type to the temporary file
+    Set-Content -Path "type.temp" -Value $Type
+
+    # Execute Crash_Reporter.py in a new shell window and capture its output
+    # Note: Adjust the path to Crash_Reporter.py as necessary
+    $ProcessInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $ProcessInfo.FileName = "powershell.exe"
+    $ProcessInfo.RedirectStandardOutput = $true
+    $ProcessInfo.UseShellExecute = $false
+    $ProcessInfo.Arguments = "-Command python .\Crash_Reporter.py" # Adjusted to run Python script
+
+    $Process = New-Object System.Diagnostics.Process
+    $Process.StartInfo = $ProcessInfo
+    [void]$Process.Start()
+
+    # Read the output
+    while (-not $Process.StandardOutput.EndOfStream) {
+        $line = $Process.StandardOutput.ReadLine()
+        Write-Host $line
     }
 
-    # Function to execute the Crash_Reporter.py script
-    function RunCrashReporter() {
-        # Ensure the path to Crash_Reporter.py is correct. Adjust as necessary.
-        & ".\Crash_Reporter.py"
-    }
-
-    # Create the temporary files
-    CreateTempFile -fileName "flag.temp" -content $FlagContent
-    CreateTempFile -fileName "error.temp" -content $ErrorContent
-    CreateTempFile -fileName "function.temp" -content $FunctionContent
-    CreateTempFile -fileName "language.temp" -content "PS1."
-    CreateTempFile -fileName "crash.temp" -content $CrashContent
-
-    # Now, run the Crash_Reporter.py script
-    RunCrashReporter
+    # Wait for the process to exit
+    $Process.WaitForExit()
 }
+
 ```
 
-Where now you may incorporate into any caught error with the following line
-`crash -FlagContent "Name Of The file" -ErrorContent "Error ID" -FunctionContent "Functions Line of Code -CrashContent "Either nothing or 1 to open a GUI error message"`
+Where now you may incorporate into any caught error the following line 
+```powershell
+Invoke-CrashReport -ErrorId "error_id" -FunctionNo "function_no" -ErrorContent "crash_msg" -Type "crash_type")
+```
+replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in (including the key word fun# in it), and replace `crash_msg` with your error message (usually the raw error data that was caught) and finally replace `crash_type` with either `crash` or `error` depending if you want to register it as a crash or not, do note crashes will open a error screen.
 
 
 # Credits
