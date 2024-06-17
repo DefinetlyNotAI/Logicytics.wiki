@@ -127,7 +127,10 @@ def crash(error_id, function_no, error_content, type):
 
 ```
 
-Where now you may incorporate into any caught error the following line `crash("error_id", "function_no", "crash_msg", "crash_type")` replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in (including the key word fun# in it), and replace `crash_msg` with your error message (usually the raw error data that was caught) and finally replace `crash_type` with either `crash` or `error` depending if you want to register it as a crash or not, do note crashes will open a error screen.
+Where now you may incorporate into any caught error the following line 
+```python
+crash("error_id", "function_no", "crash_msg", "crash_type")
+``` replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in (including the key word fun# in it), and replace `crash_msg` with your error message (usually the raw error data that was caught) and finally replace `crash_type` with either `crash` or `error` depending if you want to register it as a crash or not, do note crashes will open a error screen.
 
 #### PowerShell Crash Reporting Mechanism
 
