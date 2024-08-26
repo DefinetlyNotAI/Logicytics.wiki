@@ -46,6 +46,8 @@ Quality of Life (QoL) enhancers improve the usability and enjoyment of the softw
 
 ## Bug Hunters
 
+Bug Hunters find and fix bugs whatever there sizes are. This could include breaking changes to simple bug fixes that may or may not significantly impact user experience.
+
 # Basic Code Practices
 
 When contributing code, it's crucial to maintain consistency and readability. Here are some key practices:
@@ -58,7 +60,8 @@ When contributing code, it's crucial to maintain consistency and readability. He
 
 When adding new files to the project, consider the following guidelines:
 
-- **Language Preference**: Prefer Python, Batch, or PowerShell for compatibility and ease of maintenance. However, if another language is necessary, ensure it's well-documented and easily maintainable.
+- **Language Preference**: Prefer Python, Batch, or PowerShell for compatibility and ease of maintenance. However, if another language is necessary, ensure it's well-documented and easily maintainable and is then translated to an `EXE`.
+
 - **File Naming and Organization**: Follow the project's directory structure and naming conventions. Organize files logically to facilitate easy navigation and understanding.
 
 # Coding Rules
@@ -67,135 +70,15 @@ When adding new files to the project, consider the following guidelines:
 
 Consistent logging and output formatting are essential for debugging and monitoring. Here are the rules:
 
-- **Python Users**: Utilize `colorlog` for coloured output and structured logging. Avoid using `print()` directly; reserve it for newline characters.
-- **Other Languages**: Start messages with appropriate keywords (`INFO`, `WARNING`, `ERROR`) followed by the message. For example, `"INFO Your Message"`.
+- **Python Users**: Utilize in built class `CODE/__lib_log.py` for coloured output and structured logging. Avoid using `print()` directly; reserve it for newline characters.
+- **Other Languages**: Start messages with appropriate keywords (`INFO:`, `WARNING:`, `ERROR:`) followed by the message. For example, `"INFO: Your Message"`.
 
-## Crash Reporting Mechanism
+For Python, if using the CRITICAL method, make sure to adhere to the following extra points:
+  - Filecode: First letter of the filename EXCEPT if the file starts with a `_`, then the first 2 letters are the FileCode
+  - Errorcode: Place the following: U -> Unknown, G -> General (exception as e), P -> Privileges error, C -> Corruption, O -> OS errors, L -> Library Errors
+  - Functioncode: X -> Unknown, # -> The first letter of the function, BA -> Base code as in not in a function, C# -> Class + First Function letter (You may also put CC# if its a nested class in a method), ## -> Nested functions
 
-Below are the crash reporting mechanisms for Python and PowerShell. Select the appropriate section based on the language you are using, you may need to develop your own function for other languages for this specific user-case.
-
-#### Python Crash Reporting Mechanism
-
-```python
-import os
-import subprocess
-
-
-def crash(error_id, function_no, error_content, type):
-    # Ensure error_id and function_no are strings
-    error_id = str(error_id)
-    function_no = str(function_no)
-
-    # Prepare the data to write to the temporary files
-    script_name = os.path.basename(__file__)
-    language = os.path.splitext(__file__)[1][1:]  # Extracting the language part
-
-    # Write the name of the placeholder script to the temporary file
-    with open("flag.temp", 'w') as f:
-        f.write(script_name)
-
-    # Write the error message to the temporary file
-    with open("error.temp", 'w') as f:
-        f.write(error_id)
-
-    # Write the name of the placeholder function to the temporary file
-    with open("function.temp", 'w') as f:
-        f.write(function_no)
-
-    # Write the name of the placeholder language to the temporary file
-    with open("language.temp", 'w') as f:
-        f.write(language)
-
-    # Write the name of the placeholder crash to the temporary file
-    with open("error_data.temp", 'w') as f:
-        f.write(error_content)
-
-    with open("type.temp", 'w') as f:
-        f.write(type)
-
-    # Open Crash_Reporter.py in a new shell window
-    # Note: This command works for Command Prompt. Adjust according to your needs.
-    process = subprocess.Popen(r'powershell.exe -Command "& .\Crash_Reporter.py"', shell=True,  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    for line in iter(process.stdout.readline, b''):
-        decoded_line = line.decode('utf-8').strip()
-        print(decoded_line)
-    # Wait for the process to finish and get the final output/error
-    stdout, _ = process.communicate()
-    # Decode the output from bytes to string
-    stdout = stdout.decode('utf-8') if stdout else ""
-    print(stdout)
-
-```
-
-Where now you may incorporate into any caught error the following line 
-```python
-crash("error_id", "function_no", "crash_msg", "crash_type")
-```
-replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in (including the key word fun# in it), and replace `crash_msg` with your error message (usually the raw error data that was caught) and finally replace `crash_type` with either `crash` or `error` depending if you want to register it as a crash or not, do note crashes will open a error screen.
-
-#### PowerShell Crash Reporting Mechanism
-
-```powershell
-function Invoke-CrashReport {
-    param(
-        [string]$ErrorId,
-        [string]$FunctionNo,
-        [string]$ErrorContent,
-        [string]$Type
-    )
-
-    # Prepare the data to write to the temporary files
-    $ScriptName = Split-Path -Leaf $PSCommandPath
-    $Language = "ps1" # Since this is a PowerShell script, the language is PowerShell
-
-    # Write the name of the placeholder script to the temporary file
-    Set-Content -Path "flag.temp" -Value $ScriptName
-
-    # Write the error message to the temporary file
-    Set-Content -Path "error.temp" -Value $ErrorId
-
-    # Write the name of the placeholder function to the temporary file
-    Set-Content -Path "function.temp" -Value $FunctionNo
-
-    # Write the name of the placeholder language to the temporary file
-    Set-Content -Path "language.temp" -Value $Language
-
-    # Write the name of the placeholder crash to the temporary file
-    Set-Content -Path "error_data.temp" -Value $ErrorContent
-
-    # Write the type to the temporary file
-    Set-Content -Path "type.temp" -Value $Type
-
-    # Execute Crash_Reporter.py in a new shell window and capture its output
-    # Note: Adjust the path to Crash_Reporter.py as necessary
-    $ProcessInfo = New-Object System.Diagnostics.ProcessStartInfo
-    $ProcessInfo.FileName = "powershell.exe"
-    $ProcessInfo.RedirectStandardOutput = $true
-    $ProcessInfo.UseShellExecute = $false
-    $ProcessInfo.Arguments = "-Command python .\Crash_Reporter.py" # Adjusted to run Python script
-
-    $Process = New-Object System.Diagnostics.Process
-    $Process.StartInfo = $ProcessInfo
-    [void]$Process.Start()
-
-    # Read the output
-    while (-not $Process.StandardOutput.EndOfStream) {
-        $line = $Process.StandardOutput.ReadLine()
-        Write-Host $line
-    }
-
-    # Wait for the process to exit
-    $Process.WaitForExit()
-}
-
-```
-
-Where now you may incorporate into any caught error the following line 
-```powershell
-Invoke-CrashReport -ErrorId "error_id" -FunctionNo "function_no" -ErrorContent "crash_msg" -Type "crash_type")
-```
-replacing `error_id` with an ID found in the Error ID page in this wiki and replacing `function_no` with the code line the function was written in (including the key word fun# in it), and replace `crash_msg` with your error message (usually the raw error data that was caught) and finally replace `crash_type` with either `crash` or `error` depending if you want to register it as a crash or not, do note crashes will open a error screen.
-
+`Note that # is a replacement to the first letter of the function name`
 
 # Credits
 
