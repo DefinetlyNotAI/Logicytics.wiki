@@ -100,6 +100,7 @@ The `Logicytics` project is organized into several directories, each serving a d
 │    └─── # ZIPPED EXTRA FEATURES #
 ├─── /IMG [You may ignore this]
 └─── /MODS [You add your own mods]
+└─── /WEB [Bunch of code to operate the github page - You may ignore this]
 ```
 
 ### Access Directory
