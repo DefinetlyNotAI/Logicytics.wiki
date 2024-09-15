@@ -1,5 +1,6 @@
 # Welcome to Logicytics!
 
+
 ## About Logicytics
 
 **Logicytics** is a cutting-edge project aimed at revolutionizing the way we manage data collection operations.
