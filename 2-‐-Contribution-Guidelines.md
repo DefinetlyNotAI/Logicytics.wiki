@@ -64,13 +64,26 @@ When adding new files to the project, consider the following guidelines:
 
 - **File Naming and Organization**: Follow the project's directory structure and naming conventions. Organize files logically to facilitate easy navigation and understanding.
 
+- **Follow model files**: The `TEST.py` and `MOD_EXAMPLE.py` show how you should structure your code - use it
+
 # Coding Rules
+
+For more professional's who can understand how the project wrapper actually works, you may utilise the `CUSTOM.LOG.MECHANISM`
+By adding:
+```python
+open("CUSTOM.LOG.MECHANISM", "w").close()
+```
+after your imports, the preconfigured log() setup is discarded - and will follow your files modding sector (File is checked only in the CODE directory),
+This removes the issue of double logging - which makes the code log twice or more due to more than one config, this file disables the previous configuration - Do note, if a new log config doesn't exist, errors may ensue, especially if you dont remove the file afterward, so make sure to remove the file after execution is complete:
+```python
+os.remove("CUSTOM.LOG.MECHANISM")
+```
 
 ## Printing Rules
 
 Consistent logging and output formatting are essential for debugging and monitoring. Here are the rules:
 
-- **Python Users**: Utilize in built class `CODE/__lib_log.py` for coloured output and structured logging. Avoid using `print()` directly; reserve it for newline characters.
+- **Python Users**: Utilize in built class `__lib_class.py` for coloured output and structured logging. Avoid using `print()` directly; reserve it for newline characters, use log.###() .
 - **Other Languages**: Start messages with appropriate keywords (`INFO:`, `WARNING:`, `ERROR:`) followed by the message. For example, `"INFO: Your Message"`.
 
 For Python, if using the CRITICAL method, make sure to adhere to the following extra points:
