@@ -142,9 +142,109 @@ Else: log.debug
 ```
 If a value is incorrect, it defaults to `debug` which won't log it into the `.log` and may not show on the console if `DEBUG` variable in the `config.json` file is set to false
 
+Now, to use this feature with the previous feature you will get a `NameError`, to remove this name error, do the following:
+```python
+open("CUSTOM.LOG.MECHANISM", "w").close()
+# ANY OTHER IMPORTS
+from __lib_class import *
+log = Log(# PUT YOUR CUSTOM PARAMS IN HERE #)
+log_funcs = {
+    "INFO": log.info,
+    "WARNING": log.warning,
+    "ERROR": log.error,
+    "CRITICAL": log.critical,
+    None: log.debug,
+}
+
+# BUNCH OF CODE
+
+os.remove("CUSTOM.LOG.MECHANISM")
+```
+This way you redefined the log_funcs dictionary using the updated log standard made using the other mechanism, you only have to do this if you keep getting a `NameError` and:-
+- Cant seem to find or fix it
+- Originates from the `__lib_class.py` file passing onto your file, and by turning `debug` in the `config.json` file, it shows a `NameError - Passing on`
+
 **NOTE**: This does not support `CRITICAL` logs, it will crash or bug out - refrain from using them
 
 </details>
+
+## Custom Libraries
+
+Many custom libraries are used to reduce redundancy - they are more of a local python file that is imported.
+The always start with the prefix `__lib_` and are `.py` files
+
+They hold very powerful and useful values, to learn more about their documentation, click expand:
+<details>
+  <summary>__lib_class.py</summary>
+
+### Global Variables and Dictionaries
+
+<table border="1">
+  <tr>
+    <th>Variable Name</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>WEBHOOK</td>
+    <td>WIP - The URL to send the zip files via when --webhook is called</td>
+  </tr>
+  <tr>
+    <td>DEBUG</td>
+    <td>Value from config.json - DEBUG on or off (bool)</td>
+  </tr>
+  <tr>
+    <td>VERSION</td>
+    <td>The current version of your files</td>
+  </tr>
+  <tr>
+    <td>API_KEY, CURRENT_FILES</td>
+    <td>You may ignore these as they cant help you develop anything</td>
+  </tr>
+  <tr>
+    <td>log</td>
+    <td>The whole log call mechanism - When called, it uses the DEBUG value to check if to show debug or not, as well as using default Log() setup</td>
+  </tr>
+  <tr>
+    <td>log_func</td>
+    <td>Allows a special use case of strings in calling log - View <a href="https://github.com/DefinetlyNotAI/Logicytics/wiki/2-‐-Contribution-Guidelines#custom-scripts">above notes</a></td>
+  </tr>
+</table>
+
+### Custom Classes and Functions
+
+**NOTE**: Only functions that are useful for devlopment is shown here
+
+<table border="1">
+  <tr>
+    <th>Class.Function Name</th>
+    <th>Description</th>
+    <th>Argument use case</th>
+  </tr>
+  <tr>
+    <td>Actions().run_command(command)</td>
+    <td>Runs a command and auto parses, decodes and returns the commands value, useful to execute shell commands - Don't use this for file execution</td>
+    <td>command: str -> Must be complete command like what you type on the shell itself</td>
+  </tr>
+  <tr>
+    <td>Execute().execute_script(script)</td>
+    <td>Executes the script and takes care of logging all its output, and mitigating bugs and issues, auto-parses and decodes and unblocks scripts</td>
+    <td>script: str -> Only the file name or the dynamic file name and its path from the CODE directory, don't use full path's or full code.</td>
+  </tr>
+  <tr>
+    <td>Check().uac()</td>
+    <td>Checks if the UAC is disabled or not -> bool</td>
+    <td>N/A</td>
+  </tr>
+  <tr>
+    <td>Check().admin()</td>
+    <td>Checks if running as admin or not -> bool</td>
+    <td>N/A</td>
+  </tr>
+</table>
+
+</details>
+
+**NOTE**: We have omitted the `__lib_log.py` documentation as its from the repo <a href="https://github.com/DefinetlyNotAI/AlgoPy">AlgoPy</a>, check it out to understand more on the custom logging mechanism - Here is the direct <a href="https://github.com/DefinetlyNotAI/AlgoPy/blob/b72d92a047096fe99be385d81b8d5cf1fefa093b/algopy.py#L126">documentation of the class Log</a>.
 
 ## Printing Rules
 
