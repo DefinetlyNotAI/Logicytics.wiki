@@ -66,18 +66,75 @@ When adding new files to the project, consider the following guidelines:
 
 - **Follow model files**: The `TEST.py` and `MOD_EXAMPLE.py` show how you should structure your code - use it
 
-# Coding Rules
+# Coding Rules and Tips
 
+## Custom scripts
+
+<details>
+  <summary>Click to expand for the niche mechanisms</summary>
+
+#### Custom LOG mechanism
 For more professional's who can understand how the project wrapper actually works, you may utilise the `CUSTOM.LOG.MECHANISM`
 By adding:
 ```python
 open("CUSTOM.LOG.MECHANISM", "w").close()
 ```
 after your imports, the preconfigured log() setup is discarded - and will follow your files modding sector (File is checked only in the CODE directory),
-This removes the issue of double logging - which makes the code log twice or more due to more than one config, this file disables the previous configuration - Do note, if a new log config doesn't exist, errors may ensue, especially if you dont remove the file afterward, so make sure to remove the file after execution is complete:
+This removes the issue of double logging - which makes the code log twice or more due to more than one config, this file disables the previous configuration - Do note, if a new log config doesn't exist, errors may ensue, especially if you don't remove the file afterward, so make sure to remove the file after execution is complete:
 ```python
 os.remove("CUSTOM.LOG.MECHANISM")
 ```
+The above file when present allows you to define your own `Log` class from `__lib_class.py` - Example usage:
+```python
+from __lib_class.py import *
+log = Log(
+        filename=pathlib.Path("../ACCESS/LOGS/Logicytics.log"),
+        err_filename=None,
+        use_colorlog=True,
+        debug=False,
+        debug_color="cyan",
+        info_color="green",
+        warning_color="yellow",
+        error_color="red",
+        critical_color="red",
+        colorlog_fmt_parameters="%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s",)
+```
+In there its pretty simple to modify the parameters:
+```md
+filename (str, optional): The name of the log File. Defaults to "Server.log". 
+use_colorlog (bool, optional): Whether to use colorlog. Defaults to True. 
+debug (bool, optional): Whether to use the DEBUG level. Defaults to False (which uses the INFO level).
+debug_color (str, optional): The color of the DEBUG level. Defaults to "cyan". 
+info_color (str, optional): The color of the info level. Defaults to "green".
+warning_color (str, optional): The color of the warning level. Defaults to "yellow". 
+error_color (str, optional): The color of the error level. Defaults to "red". 
+critical_color (str, optional): The color of the critical level. Defaults to "red".
+colorlog_fmt_parameters (str, optional): The format of the log message. Defaults to "%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s".
+```
+Best parameters to actually use/modify are `filename` (Must use "../ACCESS/LOGS/" as a prefix to the log, then NAME.log), `debug`, and any of the colors to match your preferences.
+
+#### Text based logging
+If for some reason you need to log something, but cant hardcode the log type, and must use a string for that purpose, then use the following line:
+```python
+from __lib_class import *
+log_funcs.get("YOUR_LOG_STRING", log.debug)("\n".join("YOUR_TEXT").replace('\n', ''))
+```
+Replace `YOUR_TEXT` with the text to actually be logged
+Replace `YOUR_LOG_STRING` with the following:
+```python
+log_funcs = {
+    "INFO": log.info,
+    "WARNING": log.warning,
+    "ERROR": log.error,
+    "CRITICAL": log.critical,
+    None: log.debug,
+}
+```
+If a value is incorrect, it defaults to `debug` which won't log it into the `.log` and may not show on the console if `DEBUG` variable in the `config.json` file is set to false
+
+**NOTE**: This does not support `CRITICAL` logs, it will crash or bug out - refrain from using them
+
+</details>
 
 ## Printing Rules
 
