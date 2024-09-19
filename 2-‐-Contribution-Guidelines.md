@@ -98,6 +98,13 @@ log = Log(
         error_color="red",
         critical_color="red",
         colorlog_fmt_parameters="%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s",)
+log_funcs = {
+    "INFO": log.info,
+    "WARNING": log.warning,
+    "ERROR": log.error,
+    "CRITICAL": log.critical,
+    None: log.debug,
+}
 ```
 In there its pretty simple to modify the parameters:
 ```md
@@ -119,6 +126,14 @@ open("CUSTOM.LOG.MECHANISM", "w").close()
 # ANY OTHER IMPORTS
 from __lib_class import *
 log = Log(# PUT YOUR CUSTOM PARAMS IN HERE #)
+log_funcs = {
+    "INFO": log.info,
+    "WARNING": log.warning,
+    "ERROR": log.error,
+    "CRITICAL": log.critical,
+    None: log.debug,
+}
+
 
 # BUNCH OF CODE
 
@@ -129,6 +144,14 @@ os.remove("CUSTOM.LOG.MECHANISM")
 If for some reason you need to log something, but cant hardcode the log type, and must use a string for that purpose, then use the following line:
 ```python
 from __lib_class import *
+log_funcs = {
+    "INFO": log.info,
+    "WARNING": log.warning,
+    "ERROR": log.error,
+    "CRITICAL": log.critical,
+    None: log.debug,
+}
+
 log_funcs.get("YOUR_LOG_STRING", log.debug)("\n".join("YOUR_TEXT").replace('\n', ''))
 ```
 Replace `YOUR_TEXT` with the text to actually be logged
@@ -165,6 +188,8 @@ This way you redefined the log_funcs dictionary using the updated log standard m
 - Originates from the `__lib_class.py` file passing onto your file, and by turning `debug` in the `config.json` file, it shows a `NameError - Passing on`
 
 **NOTE**: This does not support `CRITICAL` logs, it will crash or bug out - refrain from using them
+
+The file `_MOD_SKELETON.py` describe the use cases better, check it out - (Under the MODS directory)
 
 </details>
 
