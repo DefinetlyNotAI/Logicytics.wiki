@@ -74,30 +74,12 @@ When adding new files to the project, consider the following guidelines:
   <summary>Click to expand for the niche mechanisms</summary>
 
 ### Custom LOG mechanism
-For more professional's who can understand how the project wrapper actually works, you may utilise the `CUSTOM.LOG.MECHANISM`
-By adding:
-```python
-open("CUSTOM.LOG.MECHANISM", "w").close()
-```
-after your imports BUT before `from __lib_class.py import *`, the preconfigured log() setup is discarded - and will follow your files modding sector (File is checked only in the CODE directory).
-This removes the issue of double logging - which makes the code log twice or more due to more than one config, this file disables the previous configuration - Do note, if a new log configuration doesn't exist, errors may ensue, especially if you don't remove the file afterward, so make sure to remove the file after execution of the whole script is complete (end of the line):
-```python
-os.remove("CUSTOM.LOG.MECHANISM")
-```
+For more professional's who can understand how the project wrapper actually works, you may utilise the custom log mechanism
+
+To use just modify the `log = Log()`
+This removes the issue of double logging - which makes the code log twice or more due to more than one config.
 The above file when present allows you to define your own `Log` class from `__lib_class.py` - Example usage:
 ```python
-from __lib_class.py import *
-log = Log(
-        filename=pathlib.Path("../ACCESS/LOGS/Logicytics.log"),
-        err_filename=None,
-        use_colorlog=True,
-        debug=False,
-        debug_color="cyan",
-        info_color="green",
-        warning_color="yellow",
-        error_color="red",
-        critical_color="red",
-        colorlog_fmt_parameters="%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s",)
 log_funcs = {
     "INFO": log.info,
     "WARNING": log.warning,
@@ -118,28 +100,6 @@ error_color (str, optional): The color of the error level. Defaults to "red".
 critical_color (str, optional): The color of the critical level. Defaults to "red".
 colorlog_fmt_parameters (str, optional): The format of the log message. Defaults to "%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s".
 ```
-Best parameters to actually use/modify are `filename` (Must use "../ACCESS/LOGS/" as a prefix to the log, then NAME.log), `debug`, and any of the colors to match your preferences.
-
-Best to do the following:
-```python
-open("CUSTOM.LOG.MECHANISM", "w").close()
-# ANY OTHER IMPORTS
-from __lib_class import *
-log = Log(# PUT YOUR CUSTOM PARAMS IN HERE #)
-log_funcs = {
-    "INFO": log.info,
-    "WARNING": log.warning,
-    "ERROR": log.error,
-    "CRITICAL": log.critical,
-    None: log.debug,
-}
-
-
-# BUNCH OF CODE
-
-os.remove("CUSTOM.LOG.MECHANISM")
-```
-
 ### Text based logging
 If for some reason you need to log something, but cant hardcode the log type, and must use a string for that purpose, then use the following line:
 ```python
