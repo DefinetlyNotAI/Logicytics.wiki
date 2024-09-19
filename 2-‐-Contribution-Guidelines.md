@@ -177,7 +177,9 @@ They hold very powerful and useful values, to learn more about their documentati
 <details>
   <summary>__lib_class.py</summary>
 
-### Global Variables and Dictionaries
+### Library `Class`
+
+#### Global Variables and Dictionaries
 
 <table border="1">
   <tr>
@@ -210,7 +212,7 @@ They hold very powerful and useful values, to learn more about their documentati
   </tr>
 </table>
 
-### Custom Classes and Functions
+#### Custom Classes and Functions
 
 **NOTE**: Only functions that are useful for devlopment is shown here
 
