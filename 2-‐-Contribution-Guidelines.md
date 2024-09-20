@@ -208,6 +208,11 @@ They hold very powerful and useful values, to learn more about their documentati
     <th>Argument use case</th>
   </tr>
   <tr>
+    <td>Actions().open_file(file)</td>
+    <td>Opens a file or folder in default application, usually readmode, does not execute it</td>
+    <td>file: Path -> Relative or complete path must be used, if no file extension is given it will consider it as a directory</td>
+  </tr>
+  <tr>
     <td>Actions().run_command(command)</td>
     <td>Runs a command and auto parses, decodes and returns the commands value, useful to execute shell commands - Don't use this for file execution</td>
     <td>command: str -> Must be complete command like what you type on the shell itself</td>
