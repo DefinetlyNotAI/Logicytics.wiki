@@ -1,0 +1,2 @@
+log.debug("*-*") us this to create a new line with seperators in logging
+also you have log.string
