@@ -4,7 +4,9 @@ Understood. Here's an expanded version of the wiki structure for Logicytics:
 
 ## About Logicytics
 
-Logicytics is an innovative project designed to streamline data collection operations in logistics management. It aims to provide a comprehensive solution for tracking, analyzing, and optimizing logistical processes.
+Logicytics is an innovative project designed to streamline data collection operations
+in logistics management. It aims to provide a comprehensive solution for tracking,
+analyzing, and optimizing logistical processes.
 
 ## Getting Started
 
@@ -44,4 +46,7 @@ feel free to reach out to us via our contact page or directly through our GitHub
 Thank you for exploring Logicytics Wiki! 
 We hope you find the information provided here helpful. 
 If you have any questions or feedback, feel free to reach out to us. Happy data mining! 🚚📦
-```
+
+---
+
+Wiki Last Updated on version `2.3.0` of Logicytics on day `23-09-2024`.
