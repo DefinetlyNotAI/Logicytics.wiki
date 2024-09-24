@@ -477,10 +477,9 @@ They hold very powerful and useful values, to learn more about their documentati
     <td>command: str -> Must be complete command like what you type on the shell itself</td>
   </tr>
   <tr>
-    <td>Execute(log_variable=log).execute_script(script)</td>
+    <td>Execute().execute_script(script)</td>
     <td>Executes the script and takes care of logging all its output, and mitigating bugs and issues, auto-parses and decodes and unblocks scripts</td>
-    <td>script: str -> Only the file name or the dynamic file name and its path from the CODE directory, don't use full path's or full code.
-        log_variable: Log -> Super special, pass your scripts log variable that was initialised with its class, into this</td>
+    <td>script: str -> Only the file name or the dynamic file name and its path from the CODE directory, don't use full path's or full code.</td>
   </tr>
   <tr>
     <td>Check().uac()</td>
