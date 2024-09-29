@@ -273,6 +273,9 @@ Example:
 import socket
 from __lib_class import *
 
+if __name__ == "__main__":
+    log = Log({"log_level": DEBUG})
+
 def collect_network_stats():
     try:
         # Network operations here
@@ -370,7 +373,7 @@ But a new issue occurs! Double logging!! To fix this change this code:
 ```python
 from __lib_class import *
 
-log = Log(debug=DEBUG)
+log = Log({"log_level": DEBUG})
 ```
 To this code:
 ```python
@@ -380,15 +383,13 @@ if __name__ == "__main__":
     log_NAME = Log()
 ```
 Where `NAME` is the name of the file you are using (Just to differentiate between log), 
-and `Log()` is the default settings, you can change it to your liking
+and `Log()` is the default settings, you can change it to your liking - Using `{"log_level": DEBUG}` etc.
 
 ### Text based logging
 If for some reason you need to log something, but cant hardcode the log type, 
 and must use a string for that purpose, then use the following line:
 
 ```python
-from __lib_class import *
-
 log.string("MESSAGE", "LOG_TYPE")
 ```
 Replace `MESSAGE` with the text to actually be logged
@@ -402,8 +403,7 @@ Replace `LOG_TYPE` with the following available strings (Case insensitive 🤗):
 Anything Else: log.debug
 ```
 
-**NOTE**: If the value `LOG_TYPE` is incorrect, it defaults to `debug` which won't log it into the `.log` 
-and may not show on the console if `DEBUG` variable in the `config.json` file is set to false
+**NOTE**: If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` warning message.
 
 The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
 
@@ -414,9 +414,7 @@ but not enough tests were made to verify that. If you encounter this bug, please
 To create a new line on the log being generated, use the following code:
 
 ```python
-from __lib_class import *
-
-log.debug("*-*")
+log.newline()
 ```
 
 This can work with the above two features, and doesn't actually need DEBUG to be true, 
