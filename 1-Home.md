@@ -46,7 +46,3 @@ feel free to reach out to us via our contact page or directly through our GitHub
 Thank you for exploring Logicytics Wiki! 
 We hope you find the information provided here helpful. 
 If you have any questions or feedback, feel free to reach out to us. Happy data mining! 🚚📦
-
----
-
-Wiki Last Updated on version `2.3.0` of Logicytics on day `23-09-2024`.
