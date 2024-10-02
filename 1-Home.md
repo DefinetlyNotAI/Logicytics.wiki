@@ -1,5 +1,3 @@
-Understood. Here's an expanded version of the wiki structure for Logicytics:
-
 # Welcome to Logicytics Wiki!
 
 ## About Logicytics
