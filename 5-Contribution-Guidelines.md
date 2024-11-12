@@ -1328,8 +1328,9 @@ and must use a string for that purpose, then use the following line:
 ```python
 log.string("MESSAGE", "LOG_TYPE")
 ```
+
 Replace `MESSAGE` with the text to actually be logged
-Replace `LOG_TYPE` with the following available strings (Case insensitive 🤗):
+Replace `LOG_TYPE` with the following available strings:
 
 ```md
 "INFO": log.info
@@ -1339,12 +1340,17 @@ Replace `LOG_TYPE` with the following available strings (Case insensitive 🤗):
 Anything Else: log.debug
 ```
 
-**NOTE**: If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` warning message.
+> **💡 Pro Tip**  
+> This feature is Case insensitive!
+
+> **⚠️ Warning**  
+> If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` warning message.
 
 The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
 
-**NOTE**: Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
-but not enough tests were made to verify that. If you encounter this bug, please report it
+> **⚠️ Warning**
+> Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
+> but not enough tests were made to verify that. If you encounter this bug, please report it
 
 ### Create Line Seperation in log
 To create a new line on the log being generated, use the following code:
@@ -1361,7 +1367,7 @@ Note however that it creates a new line with separators
 Many custom libraries are used to reduce redundancy - they are more of a local python file that is imported.
 The always start with the prefix `__lib_` and are `.py` files
 
-They hold very powerful and useful values, to learn more about their documentation, click expand:
+They hold very powerful and useful values:
 
 ### Library `Class`
 
@@ -1373,10 +1379,6 @@ They hold very powerful and useful values, to learn more about their documentati
     <th>Description</th>
   </tr>
   <tr>
-    <td>WEBHOOK</td>
-    <td>WIP - The URL to send the zip files via when --webhook is called</td>
-  </tr>
-  <tr>
     <td>DEBUG</td>
     <td>Value from config.json - DEBUG on or off (bool)</td>
   </tr>
@@ -1385,7 +1387,7 @@ They hold very powerful and useful values, to learn more about their documentati
     <td>The current version of the local project</td>
   </tr>
   <tr>
-    <td>API_KEY, CURRENT_FILES</td>
+    <td>CURRENT_FILES</td>
     <td>You may ignore these as they can't help you develop anything</td>
   </tr>
 </table>
@@ -1401,17 +1403,17 @@ They hold very powerful and useful values, to learn more about their documentati
     <th>Argument use case</th>
   </tr>
   <tr>
-    <td>Actions().open_file(file)</td>
+    <td>FileManagement().open_file(file)</td>
     <td>Opens a file or folder in default application, usually read mode, does not execute it</td>
     <td>file: Path -> Relative or complete path must be used, if no file extension is given it will consider it as a directory</td>
   </tr>
   <tr>
-    <td>Actions().run_command(command)</td>
+    <td>Execute().command(command)</td>
     <td>Runs a command and auto parses, decodes and returns the commands value, useful to execute shell commands - Don't use this for file execution</td>
     <td>command: str -> Must be complete command like what you type on the shell itself</td>
   </tr>
   <tr>
-    <td>Execute().execute_script(script)</td>
+    <td>Execute().script(script)</td>
     <td>Executes the script and takes care of logging all its output, and mitigating bugs and issues, auto-parses and decodes and unblocks scripts</td>
     <td>script: str -> Only the file name or the dynamic file name and its path from the CODE directory, don't use full path's or full code.</td>
   </tr>
