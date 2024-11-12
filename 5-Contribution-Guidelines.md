@@ -1,3 +1,4 @@
+
 # Logicytics Contributors
 
 Contributors are essential to the growth and success of open-source projects like Logicytics.
@@ -63,7 +64,9 @@ Their contributions include:
 
 Good documentation is essential for onboarding new users and facilitating collaboration among contributors.
 
-**NOTE**: Contributors may fall into multiple categories based on their contributions (Most likely QoL Enhancers), they also may not fall into any.
+> **ℹ️ Info**
+ Contributors may fall into multiple categories based on their contributions 
+ (Most likely QoL Enhancers), they also may not fall into any.
 
 ### 6. Community Supporters
 
@@ -76,7 +79,8 @@ Their activities might include:
 Community supporters help build and sustain interest in the project, 
 attracting new contributors and users.
 
-**NOTE**: Contributors may fall into multiple categories based on their contributions, they also may not fall into any.
+> **ℹ️ Info**
+Contributors may fall into multiple categories based on their contributions, they also may not fall into any.
 
 ## Contribution Tips
 
@@ -194,7 +198,9 @@ Their contributions include:
 
 Good documentation is essential for onboarding new users and facilitating collaboration among contributors.
 
-**NOTE**: Contributors may fall into multiple categories based on their contributions (Most likely QoL Enhancers), they also may not fall into any.
+> **ℹ️ Info**
+Contributors may fall into multiple categories based on their contributions 
+(Most likely QoL Enhancers), they also may not fall into any.
 
 ### 6. Community Supporters
 
@@ -207,7 +213,8 @@ Their activities might include:
 Community supporters help build and sustain interest in the project, 
 attracting new contributors and users.
 
-**NOTE**: Contributors may fall into multiple categories based on their contributions, they also may not fall into any.
+> **ℹ️ Info**
+Contributors may fall into multiple categories based on their contributions, they also may not fall into any.
 
 ## Contribution Tips
 
@@ -1156,11 +1163,14 @@ Replace `LOG_TYPE` with the following available strings (Case insensitive 🤗):
 Anything Else: log.debug
 ```
 
-**NOTE**: If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` warning message.
+> **⚠️ Warning**
+If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` 
+warning message.
 
 The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
 
-**NOTE**: Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
+> **⚠️ Warning**
+Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
 but not enough tests were made to verify that. If you encounter this bug, please report it
 
 ### Create Line Separation in log
@@ -1176,7 +1186,8 @@ log.newline()
 ```
 
 This can work with the above two features, and doesn't actually need DEBUG to be true, 
-Note however that it creates a new line with separators
+> **💡 Pro Tip**
+> This creates a new line with separators for both the terminal AND log file,
 
 ## Custom Libraries
 
@@ -1214,7 +1225,8 @@ They hold very powerful and useful values, to learn more about their documentati
 
 #### Custom Classes and Functions
 
-**NOTE**: Only functions that are useful for development is shown here
+> **ℹ️ Info**
+Only functions that are useful for development is shown here
 
 <table>
   <tr>
@@ -1255,9 +1267,10 @@ They hold very powerful and useful values, to learn more about their documentati
 </table>
 
 
-**NOTE**: We have omitted the `__lib_log.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
+> **ℹ️ Info**
+>  We have omitted the `__lib_log.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
 check it out to understand more on the custom logging mechanism - Here is the direct [documentation of the class Log](https://github.com/DefinetlyNotAI/AlgoPy/blob/b72d92a047096fe99be385d81b8d5cf1fefa093b/algopy.py#L126).
-This project made minor modifications on it.
+This project has made minor modifications on it though.
 
 # Credits
 
@@ -1280,176 +1293,3 @@ you can effectively contribute to open-source projects,
 enhancing both your skills and the broader community's knowledge and tools.
 
 ---
-
-# Logicytics Coding Tips
-Here are some additional tips to help you write clean, efficient, and maintainable code for Logicytics,
-These include some already made custom libraries, some special GLOBAL variables 
-and some special functions that can be used to make your life easier.
-
-## Custom scripts
-
-### Custom LOG class
-For more professionals who can understand how the project wrapper actually works,
-you may utilise special mechanism's
-
-To use Logs with its special settings, just modify the `log = Log()` line of code with any of the following parameters:
-```md
-filename (str, optional): The name of the log File. Defaults to "Server.log". 
-use_colorlog (bool, optional): Whether to use colorlog. Defaults to True. 
-debug (bool, optional): Whether to use the DEBUG level. Defaults to False (which uses the INFO level).
-debug_color (str, optional): The color of the DEBUG level. Defaults to "cyan". 
-info_color (str, optional): The color of the info level. Defaults to "green".
-warning_color (str, optional): The color of the warning level. Defaults to "yellow". 
-error_color (str, optional): The color of the error level. Defaults to "red". 
-critical_color (str, optional): The color of the critical level. Defaults to "red".
-colorlog_fmt_parameters (str, optional): The format of the log message. Defaults to "%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s".
-```
-
-But a new issue occurs! Double logging!! To fix this change this code:
-```python
-from __lib_class import *
-
-log = Log({"log_level": DEBUG})
-```
-To this code:
-```python
-from __lib_class import *
-
-if __name__ == "__main__":
-    log_NAME = Log()
-```
-Where `NAME` is the name of the file you are using (Just to differentiate between log), 
-and `Log()` is the default settings, you can change it to your liking - Using `{"log_level": DEBUG}` etc.
-
-### Text based logging
-If for some reason you need to log something, but cant hardcode the log type, 
-and must use a string for that purpose, then use the following line:
-
-```python
-log.string("MESSAGE", "LOG_TYPE")
-```
-
-Replace `MESSAGE` with the text to actually be logged
-Replace `LOG_TYPE` with the following available strings:
-
-```md
-"INFO": log.info
-"WARNING": log.warning
-"ERROR": log.error
-"CRITICAL": log.critical
-Anything Else: log.debug
-```
-
-> **💡 Pro Tip**  
-> This feature is Case insensitive!
-
-> **⚠️ Warning**  
-> If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` warning message.
-
-The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
-
-> **⚠️ Warning**
-> Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
-> but not enough tests were made to verify that. If you encounter this bug, please report it
-
-### Create Line Seperation in log
-To create a new line on the log being generated, use the following code:
-
-```python
-log.newline()
-```
-
-This can work with the above two features, and doesn't actually need DEBUG to be true, 
-Note however that it creates a new line with separators
-
-## Custom Libraries
-
-Many custom libraries are used to reduce redundancy - they are more of a local python file that is imported.
-The always start with the prefix `__lib_` and are `.py` files
-
-They hold very powerful and useful values:
-
-### Library `Class`
-
-#### Global Variables and Dictionaries
-
-<table>
-  <tr>
-    <th>Variable Name</th>
-    <th>Description</th>
-  </tr>
-  <tr>
-    <td>DEBUG</td>
-    <td>Value from config.json - DEBUG on or off (bool)</td>
-  </tr>
-  <tr>
-    <td>VERSION</td>
-    <td>The current version of the local project</td>
-  </tr>
-  <tr>
-    <td>CURRENT_FILES</td>
-    <td>You may ignore these as they can't help you develop anything</td>
-  </tr>
-</table>
-
-#### Custom Classes and Functions
-
-**NOTE**: Only functions that are useful for development is shown here
-
-<table>
-  <tr>
-    <th>Class.Function Name</th>
-    <th>Description</th>
-    <th>Argument use case</th>
-  </tr>
-  <tr>
-    <td>FileManagement().open_file(file)</td>
-    <td>Opens a file or folder in default application, usually read mode, does not execute it</td>
-    <td>file: Path -> Relative or complete path must be used, if no file extension is given it will consider it as a directory</td>
-  </tr>
-  <tr>
-    <td>Execute().command(command)</td>
-    <td>Runs a command and auto parses, decodes and returns the commands value, useful to execute shell commands - Don't use this for file execution</td>
-    <td>command: str -> Must be complete command like what you type on the shell itself</td>
-  </tr>
-  <tr>
-    <td>Execute().script(script)</td>
-    <td>Executes the script and takes care of logging all its output, and mitigating bugs and issues, auto-parses and decodes and unblocks scripts</td>
-    <td>script: str -> Only the file name or the dynamic file name and its path from the CODE directory, don't use full path's or full code.</td>
-  </tr>
-  <tr>
-    <td>Check().uac()</td>
-    <td>Checks if the UAC is disabled or not -> bool</td>
-    <td>N/A</td>
-  </tr>
-  <tr>
-    <td>Check().admin()</td>
-    <td>Checks if running as admin or not -> bool</td>
-    <td>N/A</td>
-  </tr>
-</table>
-
-
-**NOTE**: We have omitted the `__lib_log.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
-check it out to understand more on the custom logging mechanism - Here is the direct [documentation of the class Log](https://github.com/DefinetlyNotAI/AlgoPy/blob/b72d92a047096fe99be385d81b8d5cf1fefa093b/algopy.py#L126).
-This project made minor modifications on it.
-
-# Credits
-
-Acknowledge your contributions appropriately in the `CREDITS.md` file. 
-Use the following template when asked to add your contributions in the PR:
-
-```markdown
-### File-Created/CONTRIBUTION by MAIN-Username
-What you did, created, removed, refactored, fixed, or discovered.
-- [Your GitHub Username](https://github.com/YourGitHubLink)
-- [Your GitHub Username](https://github.com/YourGitHubLink) etc...
-```
-
-This ensures proper attribution and recognition for your efforts.
-
----
-
-By following these guidelines and practices, 
-you can effectively contribute to open-source projects, 
-enhancing both your skills and the broader community's knowledge and tools.
