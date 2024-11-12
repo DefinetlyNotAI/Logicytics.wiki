@@ -24,32 +24,104 @@ This command would run help menu of Logicytics.
 ### Specific Flags
 
 ```bash
-Logicytics.py [-h] [--default] [--minimal] [--unzip-extra] [--backup]
-                     [--restore] [--update] [--extra] [--dev] [--exe]
-                     [--debug] [--modded] [--threaded] [--webhook] [--reboot]
-                     [--shutdown]
+Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--minimal] [--debug] [--backup] [--update] 
+               [--unzip-extra] [--extra] [--dev] [--reboot] [--shutdown] [--webhook] [--restore]
 ```
 
 <details>
   <summary>Click to expand for the Flag Explanation</summary>
-
-- **-h**: show this help message and exit
-- **--default**: Runs Logicytics default
-- **--minimal**: Run Logicytics in minimal mode. Just bare essential scraping
-- **--unzip-extra**: Unzip the extra directory zip File - Use on your own device only -.
-- **--backup**: Backup Logicytics files to the ACCESS/BACKUPS directory - Use on your own device only -.
-- **--restore**: Restore Logicytics files from the ACCESS/BACKUPS directory - Use on your own device only -.
-- **--update**: Update Logicytics from GitHub - Use on your own device only -.
-- **--extra**: Open the extra directory for more tools.
-- **--dev**: Run Logicytics developer mod, this is only for people who want to register their contributions properly. - Use on your own device only -.
-- **--exe**: Run Logicytics using its precompiled exe's, These may be outdated and not the best, use only if the device doesnt have python installed.
-- **--debug**: Runs the Debugger, Will check for any issues, warning etc, useful for debugging and issue reporting
-- **--modded**: Runs the normal Logicytics, as well as any File in the MODS directory, Useful for custom scripts
-- **--threaded**: Runs Logicytics using threads, where it runs in parallel
-- **--webhook**: A Extra Flag that will send zip File via webhook - Use with another valid flag
-- **--reboot**: A Extra Flag that will reboot the device afterward - Use with another valid flag
-- **--shutdown**: A Extra Flag that will shut down the device afterward - Use with another valid flag
-
+<table>
+  <tr>
+    <th>Flag</th>
+    <th>Description</th>
+    <th>Additional Info</th>
+  </tr>
+  <tr>
+    <td><strong>-h, --help</strong></td>
+    <td>Show this help message and exit</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><strong>--default</strong></td>
+    <td>Runs Logicytics with its default settings and scripts</td>
+    <td>Recommended for most users</td>
+  </tr>
+  <tr>
+    <td><strong>--threaded</strong></td>
+    <td>Runs Logicytics using threads, where it runs in parallel, with default settings</td>
+    <td>Recommended for some users</td>
+  </tr>
+  <tr>
+    <td><strong>--modded</strong></td>
+    <td>Runs the normal Logicytics, as well as any file in the MODS directory</td>
+    <td>Used for custom scripts as well as default ones</td>
+  </tr>
+  <tr>
+    <td><strong>--depth</strong></td>
+    <td>Runs all default scripts in threading mode, useful for large code and data-heavy operations</td>
+    <td>Will take a long time</td>
+  </tr>
+  <tr>
+    <td><strong>--nopy</strong></td>
+    <td>Runs Logicytics using all non-Python scripts</td>
+    <td>Use if the device doesn't have Python installed; may be outdated</td>
+  </tr>
+  <tr>
+    <td><strong>--minimal</strong></td>
+    <td>Runs Logicytics in minimal mode with only essential scraping</td>
+    <td>Quick scripts only</td>
+  </tr>
+  <tr>
+    <td><strong>--debug</strong></td>
+    <td>Runs the debugger, checking for issues or warnings</td>
+    <td>Generates a special log file for bug reporting</td>
+  </tr>
+  <tr>
+    <td><strong>--backup</strong></td>
+    <td>Backs up Logicytics files to the ACCESS/BACKUPS directory</td>
+    <td>Use on your own device only</td>
+  </tr>
+  <tr>
+    <td><strong>--update</strong></td>
+    <td>Updates Logicytics from GitHub if downloaded via git</td>
+    <td>Use on your own device only</td>
+  </tr>
+  <tr>
+    <td><strong>--unzip-extra</strong></td>
+    <td>Unzips the extra directory zip file</td>
+    <td>Use on your own device only</td>
+  </tr>
+  <tr>
+    <td><strong>--extra</strong></td>
+    <td>Opens the extra directory menu to use additional tools</td>
+    <td>Experimental; requires --unzip-extra</td>
+  </tr>
+  <tr>
+    <td><strong>--dev</strong></td>
+    <td>Runs Logicytics in developer mode</td>
+    <td>For those registering contributions; use on your own device</td>
+  </tr>
+  <tr>
+    <td><strong>--reboot</strong></td>
+    <td>Executes a flag to reboot the device afterward</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><strong>--shutdown</strong></td>
+    <td>Executes a flag to shut down the device afterward</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><strong>--webhook</strong></td>
+    <td>Executes a flag to send a zip file via webhook</td>
+    <td>Not yet implemented</td>
+  </tr>
+  <tr>
+    <td><strong>--restore</strong></td>
+    <td>Restores Logicytics files from the ACCESS/BACKUPS directory</td>
+    <td>Not yet implemented</td>
+  </tr>
+</table>
 </details>
 
 ### Flags Compatibility and Restrictions
@@ -66,9 +138,10 @@ Unique flags (cannot be combined with each other, but can be used with sub-actio
 - **--default**
 - **--minimal**
 - **--extra**
-- **--exe**
+- **--nopy**
 - **--modded**
 - **--threaded**
+- **--depth**
 
 Sub-action flags (cannot be used alone, must be paired with another flag):
 - **--webhook**
