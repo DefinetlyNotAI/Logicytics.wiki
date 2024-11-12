@@ -66,7 +66,7 @@ Their contributions include:
 Good documentation is essential for onboarding new users and facilitating collaboration among contributors.
 
 > **ℹ️ Info**
-Contributors may fall into multiple categories based on their contributions 
+> Contributors may fall into multiple categories based on their contributions 
 (Most likely QoL Enhancers), they also may not fall into any.
 
 ### 6. Community Supporters
@@ -81,7 +81,7 @@ Community supporters help build and sustain interest in the project,
 attracting new contributors and users.
 
 > **ℹ️ Info**
-Contributors may fall into multiple categories based on their contributions, they also may not fall into any.
+> Contributors may fall into multiple categories based on their contributions, they also may not fall into any.
 
 ## Contribution Tips
 
@@ -1020,7 +1020,7 @@ if __name__ == "__main__":
 log.string("MESSAGE", "LOG_TYPE")
 ```
 Replace `MESSAGE` with the text to actually be logged
-Replace `LOG_TYPE` with the following available strings (Case insensitive 🤗):
+Replace `LOG_TYPE` with the following available strings:
 
 ```md
 "INFO": log.info
@@ -1030,14 +1030,17 @@ Replace `LOG_TYPE` with the following available strings (Case insensitive 🤗):
 Anything Else: log.debug
 ```
 
+> **💡 Pro Tip**
+> Its case insensitive, and understands minor shortcuts (like `crit` for `critical`!)
+
 > **⚠️ Warning**
-If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` 
+> If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` 
 warning message.
 
 The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
 
 > **⚠️ Warning**
-Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
+> Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
 but not enough tests were made to verify that. If you encounter this bug, please report it
 
 ### Create Line Separation in log
@@ -1093,7 +1096,7 @@ They hold very powerful and useful values, to learn more about their documentati
 #### Custom Classes and Functions
 
 > **ℹ️ Info**
-Only functions that are useful for development is shown here
+> Only functions that are useful for development is shown here
 
 <table>
   <tr>
