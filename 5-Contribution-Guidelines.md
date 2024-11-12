@@ -65,7 +65,7 @@ Their contributions include:
 
 Good documentation is essential for onboarding new users and facilitating collaboration among contributors.
 
-> **ℹ️ Info**
+> [!NOTE]
 > Contributors may fall into multiple categories based on their contributions 
 (Most likely QoL Enhancers), they also may not fall into any.
 
@@ -80,7 +80,7 @@ Their activities might include:
 Community supporters help build and sustain interest in the project, 
 attracting new contributors and users.
 
-> **ℹ️ Info**
+> [!NOTE]
 > Contributors may fall into multiple categories based on their contributions, they also may not fall into any.
 
 ## Contribution Tips
@@ -1030,16 +1030,16 @@ Replace `LOG_TYPE` with the following available strings:
 Anything Else: log.debug
 ```
 
-> **💡 Pro Tip**
+> [!TIP]
 > Its case insensitive, and understands minor shortcuts (like `crit` for `critical`!)
 
-> **⚠️ Warning**
+> [!WARNING] 
 > If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` 
 warning message.
 
 The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
 
-> **⚠️ Warning**
+> [!CAUTION]
 > Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
 but not enough tests were made to verify that. If you encounter this bug, please report it
 
@@ -1056,7 +1056,7 @@ log.newline()
 ```
 
 This can work with the above two features, and doesn't actually need DEBUG to be true, 
-> **💡 Pro Tip**
+> [!TIP]
 > This creates a new line with separators for both the terminal AND log file,
 
 ## Custom Libraries
@@ -1095,7 +1095,7 @@ They hold very powerful and useful values, to learn more about their documentati
 
 #### Custom Classes and Functions
 
-> **ℹ️ Info**
+> [!NOTE]  
 > Only functions that are useful for development is shown here
 
 <table>
@@ -1137,7 +1137,7 @@ They hold very powerful and useful values, to learn more about their documentati
 </table>
 
 
-> **ℹ️ Info**
+> [!NOTE]  
 >  We have omitted the `__lib_log.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
 check it out to understand more on the custom logging mechanism - Here is the direct [documentation of the class Log](https://github.com/DefinetlyNotAI/AlgoPy/blob/b72d92a047096fe99be385d81b8d5cf1fefa093b/algopy.py#L126).
 This project has made minor modifications on it though.
