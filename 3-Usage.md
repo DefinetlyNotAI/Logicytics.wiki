@@ -175,7 +175,7 @@ The `Logicytics` project is organized into several directories, each serving a d
 
 ```
 /Logicytics
-├─── /ACCESS
+├─── /ACCESS # Generates after execution #
 │    ├─── /BACKUP
 │    │    └─── # Contains the backups of the project in case of restoration later on #
 │    ├─── /DATA
@@ -197,10 +197,9 @@ The `Logicytics` project is organized into several directories, each serving a d
 │    └─── # ZIPPED EXTRA FEATURES #
 ├─── /IMG
 │    └─── # You may ignore this - Includes images for the README #
-├─── /MODS
-│    └─── # Contains the mods for the project [You can add your own mods here] #
-└─── /WEB
-     └─── # Bunch of code to operate the github page - You may ignore this #
+└─── /MODS
+     └─── # Contains the mods for the project [You can add your own mods here] #
+
 ```
 
 </details>
