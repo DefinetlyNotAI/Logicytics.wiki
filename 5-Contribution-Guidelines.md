@@ -65,10 +65,6 @@ Their contributions include:
 
 Good documentation is essential for onboarding new users and facilitating collaboration among contributors.
 
-> [!NOTE]
-> Contributors may fall into multiple categories based on their contributions 
-(Most likely QoL Enhancers), they also may not fall into any.
-
 ### 6. Community Supporters
 
 Community supporters contribute by engaging with other users and potential contributors. 
@@ -200,11 +196,11 @@ Anything Else: log.debug
 > [!TIP]
 > Its case insensitive, and understands minor shortcuts (like `crit` for `critical`!)
 
-> [!WARNING] 
-> If the value `LOG_TYPE` is incorrect, it defaults to `info`. Might give a `Internal` 
-warning message.
+> [!TIP]
+> The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
 
-The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
+> [!CAUTION] 
+> If the value `LOG_TYPE` is incorrect, it gives a `Internal` error message. Won't produce a crash though!
 
 > [!CAUTION]
 > Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
@@ -222,8 +218,9 @@ if __name__ == "__main__":
 log.newline()
 ```
 
-This can work with the above two features, and doesn't actually need DEBUG to be true, 
-> [!TIP]
+This can work with the above two features, and doesn't actually need DEBUG to be true,
+
+> [!INFO]
 > This creates a new line with separators for both the terminal AND log file,
 
 ## Custom Libraries
@@ -274,9 +271,9 @@ They hold very powerful and useful values, to learn more about their documentati
 > The `Execute.script(script_path)` is finicky, and so I advice using it as follows `Log().execute_log_parse(Execute.script(script_path))`
 
 > [!WARNING]
-> The reason Actions.unzip(zip_path) is unrecommended is because it may unzip files it shouldn't, and hasnt been tested outside its use-case
+> The reason Actions.unzip(zip_path) is unrecommended is because it may unzip files it shouldn't, and hasn't been tested outside its use-case
 
-> [!NOTE]  
+> [!TIP]  
 >  We have omitted the `__lib_log.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
 check it out to understand more on the custom logging mechanism - Here is the direct [documentation of the class Log](https://github.com/DefinetlyNotAI/AlgoPy/blob/b72d92a047096fe99be385d81b8d5cf1fefa093b/algopy.py#L126).
 This project has made minor modifications on it though.
@@ -294,6 +291,9 @@ What you did, created, removed, refactored, fixed, or discovered.
 ```
 
 This ensures proper attribution and recognition for your efforts.
+
+> [!TIP]
+> This is also found in the PR template!
 
 ---
 
