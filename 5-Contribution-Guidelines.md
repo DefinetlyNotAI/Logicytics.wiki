@@ -243,10 +243,6 @@ They hold very powerful and useful values, to learn more about their documentati
     <th>Description</th>
   </tr>
   <tr>
-    <td>WEBHOOK</td>
-    <td>WIP - The URL to send the zip files via when --webhook is called</td>
-  </tr>
-  <tr>
     <td>DEBUG</td>
     <td>Value from config.json - DEBUG on or off (bool)</td>
   </tr>
@@ -255,8 +251,8 @@ They hold very powerful and useful values, to learn more about their documentati
     <td>The current version of the local project</td>
   </tr>
   <tr>
-    <td>API_KEY, CURRENT_FILES</td>
-    <td>You may ignore these as they can't help you develop anything</td>
+    <td>CURRENT_FILES</td>
+    <td>You may ignore this as they can't help you develop anything, its used by the debugger to check if your files are intact</td>
   </tr>
 </table>
 
@@ -265,44 +261,20 @@ They hold very powerful and useful values, to learn more about their documentati
 > [!NOTE]  
 > Only functions that are useful for development is shown here
 
-<table>
-  <tr>
-    <th>Class.Method_Name</th>
-    <th>Description</th>
-    <th>Argument use case</th>
-  </tr>
-  <tr>
-    <td>Actions.open_file(file)</td>
-    <td>Opens a file or folder in default application, usually read mode, does not execute it</td>
-    <td>file: str -> Relative or complete path must be used, if no file extension is given it will consider it as a directory</td>
-  </tr>
-  <tr>
-    <td>Actions.unzip(zip_path)</td>
-    <td>Unzips a ZIP file given simply</td>
-    <td>zip_path: str -> Relative or complete path must be used, file extension should be `.zip` - Not really recommended to use</td>
-  </tr>
-  <tr>
-    <td>Actions.run_command(command)</td>
-    <td>Runs a command and auto parses, decodes and returns the commands value, useful to execute shell commands - Don't use this for file execution</td>
-    <td>command: str -> Must be complete command like what you type on the shell itself</td>
-  </tr>
-  <tr>
-    <td>Execute.execute_script(script)</td>
-    <td>Executes the script and takes care of logging all its output, and mitigating bugs and issues, auto-parses and decodes and unblocks scripts</td>
-    <td>script: str -> Only the file name or the dynamic file name and its path from the CODE directory, don't use full path's or full code.</td>
-  </tr>
-  <tr>
-    <td>Check.uac()</td>
-    <td>Checks if the UAC is disabled or not -> bool</td>
-    <td>N/A</td>
-  </tr>
-  <tr>
-    <td>Check.admin()</td>
-    <td>Checks if running as admin or not -> bool</td>
-    <td>N/A</td>
-  </tr>
-</table>
+| Class.Method_Name                             | Description                                                                                                                                          | Argument use case                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| FileManagement.open_file(file, use_full_path) | <p>Opens a file or folder in default application, usually read mode, does not execute it</p>                                                         | <p>`file: str` -> Relative or complete path must be used, if no file extension is given it will consider it as a directory <br> `use_full_path: bool` -> If the file variable is a full static path, place True, defaults to False </p>                                                                                                                                                                                                                                                                                                                                                                       |
+| Actions.unzip(zip_path)                       | <p>Unzips a ZIP file given simply</p>                                                                                                                | <p>`zip_path: str` -> Relative or complete path must be used, file extension should be `.zip` - Not really recommended to use - </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Actions.run_command(command)                  | <p>Runs a command and auto parses, decodes and returns the command’s value, useful to execute shell commands - Don't use this for file execution</p> | <p>`command: str` -> Must be complete command like what you type on the shell itself </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Execute.script(script_path)                   | <p>Executes the script and returns all its output, auto-parses and decodes and attempts unblocking scripts</p>                                       | <p>`script_path: str` -> Only the file name or the dynamic file name and its path from the CODE directory, don't use full paths or full code.<br> **`Returns`**: `list[list[str]] or None` -> If it's Python, it automatically returns None; if not, it returns the output in a 2D list, to autoparse the logging. After executing this, use `Log().execute_log_parse(OUTPUT_OF_THIS_FUNCTION)` to actually get the log printed out in console etc, Although it must use the [conventional printing rule #6a](https://github.com/DefinetlyNotAI/Logicytics/wiki/6-Coding-Standards#6b-log-printing-rules)</p> |
+| Check.uac()                                   | <p>Checks if the UAC is disabled or not -> bool</p>                                                                                                  | <p>N/A </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Check.admin()                                 | <p>Checks if running as admin or not -> bool</p>                                                                                                     | <p>N/A </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
+> [!IMPORTANT]
+> The `Execute.script(script_path)` is finicky, and so I advice using it as follows `Log().execute_log_parse(Execute.script(script_path))`
+
+> [!WARNING]
+> The reason Actions.unzip(zip_path) is unrecommended is because it may unzip files it shouldn't, and hasnt been tested outside its use-case
 
 > [!NOTE]  
 >  We have omitted the `__lib_log.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
