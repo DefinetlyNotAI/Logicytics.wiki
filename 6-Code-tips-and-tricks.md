@@ -5,6 +5,9 @@ and some special functions that can be used to make your life easier.
 
 ## Custom scripts
 
+> [!TIP]
+> The file `_MOD_SKELETON.py` describe the use cases as well, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
+
 ### Custom LOG class
 For more professionals who can understand how the project wrapper actually works,
 you may utilise special mechanism's
@@ -40,7 +43,7 @@ Where `Log()` is the default settings, you can change it to your liking - Using 
 
 ### Text based logging
 If for some reason you need to log something, but cant hardcode the log type, 
-and must use a string for that purpose, then use the following line:
+and may use a string for that purpose, then use the following line:
 
 ```python
 from __lib_class import *
@@ -50,6 +53,7 @@ if __name__ == "__main__":
 
 log.string("MESSAGE", "LOG_TYPE")
 ```
+
 Replace `MESSAGE` with the text to actually be logged
 Replace `LOG_TYPE` with the following available strings:
 
@@ -64,15 +68,8 @@ Anything Else: log.debug
 > [!TIP]
 > Its case insensitive, and understands minor shortcuts (like `crit` for `critical`!)
 
-> [!TIP]
-> The file `_MOD_SKELETON.py` describe the use cases better, [check it out](https://github.com/DefinetlyNotAI/Logicytics/blob/main/MODS/_MOD_SKELETON.py)!
-
 > [!CAUTION] 
 > If the value `LOG_TYPE` is incorrect, it gives a `Internal` error message. Won't produce a crash though!
-
-> [!CAUTION]
-> Rarely does this produce `NameError` when used with [custom log classes](#custom-log-class),
-but not enough tests were made to verify that. If you encounter this bug, please report it
 
 ### Create Line Separation in log
 To create a new line on the log being generated, use the following code:
@@ -88,15 +85,64 @@ log.newline()
 
 This can work with the above two features, and doesn't actually need DEBUG to be true,
 
-> [!INFO]
+> [!NOTE]
 > This creates a new line with separators for both the terminal AND log file,
+
+### Log Decorator
+Any function can use this new decorator, by using the following code:
+
+```python
+from __lib_class import *
+
+if __name__ == "__main__":
+    log = Log()
+
+@log.function
+def main()
+    pass # Place logic here
+
+main()
+```
+
+When this is run, it logs the time it started and ended and outputs its speed/time taken in debug mode, this makes it very easy to debug code later, and find which segments need optimisation
+
+An example of how it works can be seen in `_MOD_SKELETON.py`
+
+Although this will fail and not work if you don't follow its proper initialisation:
+
+- It must initialised `log` properly
+- The function must be a main function, not a side-function - as in, `do_this` can use this decorator, while `__do_this_part` shouldn't as it help's the function `do_this` continue
+- It must be the last decorator, so if there is more than 1 decorator, the line order, it should be last (i.e it should execute the function first)
+
+Example of a **don't**:
+```python
+from __lib_class import *
+
+# DONT: Failed to initialise log in the beginning of the script
+
+class Main:
+    @log.function
+    @classmethod  # The classmethod surpasses the log.function, this is not allowed, as then log.function doesn't get a callable method, this should switch order.
+    def main(cls):
+        return cls.__main_helper()
+
+    @staticmethod
+    @log.function  # This is a side-function, it is intended to not execute by itself, so it shouldn't have the decorator
+    def __main_helper():
+        return "Example of helper"
+
+main()
+```
+
+> [!TIP]
+> Do use this as it really will help in debugging and optimisation's in the long run.
 
 ## Custom Libraries
 
 Many custom libraries are used to reduce redundancy - they are more of a local python file that is imported.
 The always start with the prefix `__lib_` and are `.py` files
 
-They hold very powerful and useful values, to learn more about their documentation, click expand:
+They hold very powerful and useful values, to learn more about their documentation,
 
 ### Library `Class`
 
@@ -121,6 +167,9 @@ They hold very powerful and useful values, to learn more about their documentati
   </tr>
 </table>
 
+> [!NOTE]  
+> These do not have the custom `log.function` decorator, and so will not produce the debug logs for them
+
 #### Custom Classes and Functions
 
 > [!NOTE]  
@@ -136,7 +185,7 @@ They hold very powerful and useful values, to learn more about their documentati
 | Check.admin()                                 | <p>Checks if running as admin or not -> bool</p>                                                                                                     | <p>N/A </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 > [!IMPORTANT]
-> The `Execute.script(script_path)` is finicky, and so I advice using it as follows `Log().execute_log_parse(Execute.script(script_path))`
+> The `Execute.script(script_path)` is finicky with it's return statements for logging, and so I advice using it as follows `Log().parse_execution(Execute.script(script_path))`
 
 > [!WARNING]
 > The reason Actions.unzip(zip_path) is unrecommended is because it may unzip files it shouldn't, and hasn't been tested outside its use-case
@@ -144,7 +193,7 @@ They hold very powerful and useful values, to learn more about their documentati
 > [!TIP]  
 >  We have omitted the `__lib_log.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
 check it out to understand more on the custom logging mechanism - Here is the direct [documentation of the class Log](https://github.com/DefinetlyNotAI/AlgoPy/blob/b72d92a047096fe99be385d81b8d5cf1fefa093b/algopy.py#L126).
-This project has made minor modifications on it though.
+This project has made minor modifications on it though, these minor modification can be found [here](https://github.com/DefinetlyNotAI/Logicytics/wiki/6-Code-tips-and-tricks#custom-log-class).
 
 # Credits
 
