@@ -19,7 +19,7 @@ from __lib_class import *
 if __name__ == "__main__":
     log = Log({
         "filename": "../ACCESS/LOGS/Logicytics.log", # Specifies the path to the log file.
-        "use_colorlog": True, # A boolean indicating whether to use colored logging output - Keep it `True`.
+        "use_colorlog": True, # A Boolean indicating whether to use colored logging output - Keep it `True`.
         "log_level": DEBUG, # Sets the logging level. Better leave it as the `DEBUG` variable.
         "debug_color": "cyan", # Color for debug messages.
         "info_color": "green", # Color for info messages.
@@ -28,6 +28,7 @@ if __name__ == "__main__":
         "critical_color": "red", # Color for critical messages.
         "exception_color": "red", # Color for exception messages.
         "colorlog_fmt_parameters": "%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s", # Format string for colored log messages.
+        "truncate_message": True, # A Boolean indicating whether to implement/use truncation (~150) or not (raw message)
     })
 ```
 
