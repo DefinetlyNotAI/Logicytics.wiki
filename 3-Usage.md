@@ -188,15 +188,13 @@ The `Logicytics` project is organized into several directories, each serving a d
 │         │    └─── # Contains your debug logs #
 │         └─── # Contains your normal logs #
 ├─── /CODE
-│    ├─── /__pycache__ [You may ignore this]
+│    ├─── /Logicytics_Lib [You may ignore this, includes libraries custom to Logicytics]
 │    ├─── /SysInternal_Suite
 │    │    ├─── # SYS INTERNAL EXE - ZIPPED #
 │    │    └─── # You may add your .sys.ignore file here to not use the EXE #
 │    └─── # THE ACTUAL CODE #
 ├─── /EXTRA
 │    └─── # ZIPPED EXTRA FEATURES #
-├─── /IMG
-│    └─── # You may ignore this - Includes images for the README #
 └─── /MODS
      └─── # Contains the mods for the project [You can add your own mods here] #
 
