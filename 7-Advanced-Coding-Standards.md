@@ -109,7 +109,7 @@ Example:
 
 ```python
 from typing import Dict, Any, List
-from __lib_class import *
+from logicytics import *
 
 if __name__ == "__main__":
     log = Log({"log_level": DEBUG})
@@ -246,7 +246,7 @@ Example:
 ```python
 import socket
 from typing import Dict, Any
-from __lib_class import *
+from logicytics import *
 
 if __name__ == "__main__":
     log = Log({"log_level": DEBUG})
