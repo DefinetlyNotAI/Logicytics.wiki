@@ -14,7 +14,7 @@ you may utilise special mechanism's
 
 To use Logs with its special settings, just modify the `log = Log()` line of code with any of the following parameters in dictionary format:
 ```python
-from __lib_class import *
+from logicytics import *
 
 if __name__ == "__main__":
     log = Log({
@@ -35,7 +35,7 @@ if __name__ == "__main__":
 Always use the `log` object to log messages, instead of using `print()` directly.
 Use the following format:
 ```python
-from __lib_class import *
+from logicytics import *
 
 if __name__ == "__main__":
     log = Log()
@@ -47,7 +47,7 @@ If for some reason you need to log something, but cant hardcode the log type,
 and may use a string for that purpose, then use the following line:
 
 ```python
-from __lib_class import *
+from logicytics import *
 
 if __name__ == "__main__":
     log = Log()
@@ -76,7 +76,7 @@ Anything Else: log.debug
 To create a new line on the log being generated, use the following code:
 
 ```python
-from __lib_class import *
+from logicytics import *
 
 if __name__ == "__main__":
     log = Log()
@@ -93,7 +93,7 @@ This can work with the above two features, and doesn't actually need DEBUG to be
 Any function can use this new decorator, by using the following code:
 
 ```python
-from __lib_class import *
+from logicytics import *
 
 if __name__ == "__main__":
     log = Log()
@@ -117,7 +117,7 @@ Although this will fail and not work if you don't follow its proper initialisati
 
 Example of a **don't**:
 ```python
-from __lib_class import *
+from logicytics import *
 
 # DONT: Failed to initialise log in the beginning of the script
 
