@@ -35,7 +35,7 @@ if __name__ == "__main__":
 Always use the `log` object to log messages, instead of using `print()` directly.
 Use the following format:
 ```python
-from logicytics import *
+from logicytics import Log
 
 if __name__ == "__main__":
     log = Log()
@@ -47,7 +47,7 @@ If for some reason you need to log something, but cant hardcode the log type,
 and may use a string for that purpose, then use the following line:
 
 ```python
-from logicytics import *
+from logicytics import Log
 
 if __name__ == "__main__":
     log = Log()
@@ -76,7 +76,7 @@ Anything Else: log.debug
 To create a new line on the log being generated, use the following code:
 
 ```python
-from logicytics import *
+from logicytics import Log
 
 if __name__ == "__main__":
     log = Log()
@@ -93,7 +93,7 @@ This can work with the above two features, and doesn't actually need DEBUG to be
 Any function can use this new decorator, by using the following code:
 
 ```python
-from logicytics import *
+from logicytics import Log
 
 if __name__ == "__main__":
     log = Log()
@@ -117,6 +117,7 @@ Although this will fail and not work if you don't follow its proper initialisati
 
 Example of a **don't**:
 ```python
+# DONT: Used a wild import, this is not advised
 from logicytics import *
 
 # DONT: Failed to initialise log in the beginning of the script
@@ -141,13 +142,11 @@ main()
 ## Custom Libraries
 
 Many custom libraries are used to reduce redundancy - they are more of a local python file that is imported.
-The always start with the prefix `__lib_` and are `.py` files
+The always start with the prefix `__lib_` and are `.py` files inside the module `logicytics`
 
 They hold very powerful and useful values, to learn more about their documentation,
 
-### Library `Class`
-
-#### Global Variables and Dictionaries
+### Global Variables
 
 <table>
   <tr>
@@ -156,7 +155,7 @@ They hold very powerful and useful values, to learn more about their documentati
   </tr>
   <tr>
     <td>DEBUG</td>
-    <td>Value from config.json - DEBUG on or off (bool)</td>
+    <td>Value from config.ini - DEBUG on or off (bool)</td>
   </tr>
   <tr>
     <td>VERSION</td>
@@ -168,10 +167,11 @@ They hold very powerful and useful values, to learn more about their documentati
   </tr>
 </table>
 
-> [!NOTE]  
-> These do not have the custom `log.function` decorator, and so will not produce the debug logs for them
 
 #### Custom Classes and Functions
+
+> [!NOTE]  
+> These do not have the custom `log.function` decorator, and so will not produce the debug logs for them
 
 > [!NOTE]  
 > Only functions that are useful for development is shown here
