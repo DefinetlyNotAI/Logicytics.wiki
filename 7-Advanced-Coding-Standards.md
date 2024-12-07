@@ -1,4 +1,3 @@
-
 ---
 
 # Logicytics Coding Standards
@@ -109,7 +108,7 @@ Example:
 
 ```python
 from typing import Dict, Any, List
-from logicytics import *
+from logicytics import Log, DEBUG
 
 if __name__ == "__main__":
     log = Log({"log_level": DEBUG})
@@ -241,12 +240,12 @@ else:
 - Handle potential exceptions gracefully
     - Don't use `print()` - Use `log.error()`, `log.warning()` and `log.critical()` instead
     - To raise exceptions, use `log.exception()` with your message and Exception class type, like `log.exception("Error Message", FileNotFoundError)`
-
+- Attempt to only import needed items from the `logicytics` module, don't use wildcard imports!
 Example:
 ```python
 import socket
 from typing import Dict, Any
-from logicytics import *
+from logicytics import Log, DEBUG
 
 if __name__ == "__main__":
     log = Log({"log_level": DEBUG})
@@ -708,94 +707,9 @@ Example code review checklist:
 - Any suggestions for improvement or refactoring?
 ```
 
-## 12. Version Control and Branching Strategy
+## 12. Dependency Management
 
-### 12a. Git Workflow
-
-Adopt the Git Flow branching model:
-
-1. `main`: Production-ready branch
-2. `develop`: Main development branch
-3. Feature branches: `feature-*`
-4. Release branches: `release-*`
-5. Hotfix branches: `hotfix-*`
-
-Example Git commands:
-
-```bash
-# Create feature branch
-git checkout -b feature/new-login-system develop
-
-# Commit changes
-git commit -am "Implement new login system"
-
-# Push feature branch
-git push origin feature/new-login-system
-
-# Create pull request for review
-
-# After approval and merge
-git checkout develop
-git merge --no-ff feature/new-login-system
-git push origin develop
-
-# Delete feature branch
-git branch -d feature/new-login-system
-```
-
-### 12b. Commit Messages
-
-Follow the Conventional Commits specification:
-
-```text
-[type]([optional scope]): [description]
-
-[body]
-
-[footer]
-```
-
-Example of a great commit messages:
-
-```text
-feat(auth): implement OAuth2 login
-
-Add OAuth2 authentication flow for users
-
-BREAKING CHANGE: Removes old session-based auth
-
-fix(db): resolve connection pooling issue
-
-Improve database connection handling to prevent timeouts
-
-docs(readme): update installation instructions
-
-Update README.md with latest setup steps
-
-refactor(core): optimize system monitoring loop
-
-Reduce CPU usage in system monitoring function
-
-perf(api): improve response time for large datasets
-
-Implement caching mechanism for API responses
-
-test(utils): add unit tests for helper functions
-
-Add comprehensive test suite for utility functions
-
-chore(ci): update GitHub Actions workflow
-
-Upgrade CI pipeline to use Python 3.9
-
-style(formatter): fix linting issues
-
-Run Black formatter on entire codebase
-```
-
-## 13. Dependency Management
-
-### 13a. Package Version Control
+### 12a. Package Version Control
 
 Use semantic versioning for Logicytics packages:
 
@@ -805,7 +719,7 @@ Use semantic versioning for Logicytics packages:
 - Increment PATCH for bug fixes
 
 
-### 13b. Dependency Security
+### 12b. Dependency Security
 
 Implement dependency security checks:
 
@@ -813,7 +727,7 @@ Implement dependency security checks:
 2. Regularly update dependencies
 3. Scan for known vulnerabilities
 
-## 14. Conclusion
+## 13. Conclusion
 
 The Logicytics Coding Standards document provides a comprehensive guide for developing high-quality,
 maintainable, and secure software. By following these guidelines, 
