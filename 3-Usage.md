@@ -24,8 +24,9 @@ This command would run help menu of Logicytics.
 ### Specific Flags
 
 ```bash
-Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--minimal] [--debug] [--backup] [--update] 
-               [--unzip-extra] [--extra] [--dev] [--reboot] [--shutdown] [--webhook] [--restore]
+Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vulnscan-ai] [--minimal]
+                     [--performance-check] [--debug] [--backup] [--update] [--unzip-extra] [--extra] [--dev]
+                     [--reboot] [--shutdown] [--webhook] [--restore]
 ```
 
 <details>
@@ -67,9 +68,21 @@ Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--min
     <td>Use if the device doesn't have Python installed; may be outdated</td>
   </tr>
   <tr>
+    <td><strong>--vulnscan-ai</strong></td>
+    <td>Run's Logicytics new Sensitive data Detection AI, its a new feature that will detect any files
+                       that are out of the ordinary, and logs their path. Runs threaded</td>
+    <td>Still in beta, and takes hours to finish, only runs vulnscan</td>
+  </tr>
+  <tr>
     <td><strong>--minimal</strong></td>
     <td>Runs Logicytics in minimal mode with only essential scraping</td>
     <td>Quick scripts only</td>
+  </tr>
+  <tr>
+    <td><strong>--performance-check</strong></td>
+    <td>Run's Logicytics default while testing its performance and time, this then shows a table with
+                       the file names and time to executed.</td>
+    <td>Generates a special log file for performance reporting, Still in beta</td>
   </tr>
   <tr>
     <td><strong>--debug</strong></td>
@@ -142,6 +155,8 @@ Unique flags (cannot be combined with each other, but can be used with sub-actio
 - **--modded**
 - **--threaded**
 - **--depth**
+- **--vulnscan-ai**
+- **--performance-check**
 
 Sub-action flags (cannot be used alone, must be paired with another flag):
 - **--webhook**
@@ -186,12 +201,19 @@ The `Logicytics` project is organized into several directories, each serving a d
 │    └─── /LOGS
 │         ├─── /DEBUG
 │         │    └─── # Contains your debug logs #
+│         ├─── /PERFORMANCE
+│         │    └─── # Contains your performance logs #
 │         └─── # Contains your normal logs #
 ├─── /CODE
-│    ├─── /Logicytics_Lib [You may ignore this, includes libraries custom to Logicytics]
+│    ├─── /logicytics [You may ignore this, includes libraries custom to Logicytics]
 │    ├─── /SysInternal_Suite
 │    │    ├─── # SYS INTERNAL EXE - ZIPPED #
-│    │    └─── # You may add your .sys.ignore file here to not use the EXE #
+│    │    └─── # You may add your .sys.ignore file here to not use the EXE/unzip it #
+│    ├─── /VulnScan
+│    │    ├─── /tools [Includes a bunch of tools to help train the models]
+│    │    ├─── /v2-deprecated [Includes model trainer and generator, v2 deprecated]
+│    │    ├─── /v3 [Includes model trainer and generator, v3]
+│    │    └─── # Contains the actual vectorizer and model file's #
 │    └─── # THE ACTUAL CODE #
 ├─── /EXTRA
 │    └─── # ZIPPED EXTRA FEATURES #
