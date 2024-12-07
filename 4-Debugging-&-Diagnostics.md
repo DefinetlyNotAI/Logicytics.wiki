@@ -28,12 +28,11 @@ Key features include:
 
 To activate Debug mode:
 
-```json
-{
-  "DEBUG": true
-}
+```ini
+[Settings]
+log_using_debug = true
 ```
-**Note**: This file is found in the `config.json` file in the `CODE` subdirectory.
+**Note**: This file is found in the `config.ini` file in the `CODE` subdirectory.
 
 This configuration change enables DEBUG level logs, offering deeper insights into Logicytics' operations.
 
