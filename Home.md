@@ -23,7 +23,7 @@ we welcome you to join us. Check out our [contribution guidelines](5-Contributio
 ## Contact Us
 
 Email: [Nirt_12023 (Outlook)](mailto:Nirt_12023@outlook.com)
-GitHub: @DefinetlyNotAI
+GitHub: [@DefinetlyNotAI](https://github.com/DefinetlyNotAI)
 For any inquiries, feedback, or collaboration opportunities, 
 feel free to reach out to us via our contact page or directly through our GitHub profiles.
 
