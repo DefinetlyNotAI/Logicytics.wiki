@@ -90,10 +90,10 @@ for professionals seeking to uncover hidden information and reconstruct complex 
 
 ## How it works?
 
-> [!INFO]
+> [!NOTE]
 > This was made in `Draw.io`
 
 Below you can see how the project works in a very simplified view:
 
-![Drawio Logicytics](https://github.com/user-attachments/assets/bd31b154-b75f-4232-a9a6-657ea59f70a6)
+![Drawio Logicytics](https://github.com/user-attachments/assets/e6bbf847-99d9-488c-b29c-40dea6fb4bfe)
 `v3.1.0`
