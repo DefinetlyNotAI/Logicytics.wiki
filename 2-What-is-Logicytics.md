@@ -96,4 +96,13 @@ for professionals seeking to uncover hidden information and reconstruct complex 
 Below you can see how the project works in a very simplified view:
 
 ![Drawio Logicytics](https://github.com/user-attachments/assets/e6bbf847-99d9-488c-b29c-40dea6fb4bfe)
-`v3.1.0`
+`Made in v3.1.0`
+
+Below you may also see the module's themselves, both for Logicytics and its module/library:
+`Made in v3.1.2`
+
+### Logicytics.py
+![Logicytics](https://github.com/user-attachments/assets/213ecbe2-cfaf-4409-9e1f-b2c0d0b8fd10)
+
+### Logicytics Module/Library
+![Logicytics_module](https://github.com/user-attachments/assets/ca71cf2a-40d5-44d1-86ea-6f6e77ac61d5)
