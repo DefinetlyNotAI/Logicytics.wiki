@@ -24,9 +24,9 @@ This command would run help menu of Logicytics.
 ### Specific Flags
 
 ```bash
-Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vulnscan-ai] [--minimal]
-                     [--performance-check] [--debug] [--backup] [--update] [--unzip-extra] [--extra] [--dev]
-                     [--reboot] [--shutdown] [--webhook] [--restore]
+Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vulnscan-ai] 
+                    [--minimal] [--performance-check] [--debug] [--backup]
+                     [--update] [--dev] [--reboot] [--shutdown] [--webhook] [--restore]
 ```
 
 <details>
@@ -100,16 +100,6 @@ Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vul
     <td>Use on your own device only</td>
   </tr>
   <tr>
-    <td><strong>--unzip-extra</strong></td>
-    <td>Unzips the extra directory zip file</td>
-    <td>Use on your own device only</td>
-  </tr>
-  <tr>
-    <td><strong>--extra</strong></td>
-    <td>Opens the extra directory menu to use additional tools</td>
-    <td>Experimental; requires --unzip-extra</td>
-  </tr>
-  <tr>
     <td><strong>--dev</strong></td>
     <td>Runs Logicytics in developer mode</td>
     <td>For those registering contributions; use on your own device</td>
@@ -139,11 +129,9 @@ Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vul
 
 ### Flags Compatibility and Restrictions
 Standalone System flags (cannot be combined with others - Are part of the System tools of Logicytics):
-- **--unzip-extra**
 - **--backup**
 - **--restore**
 - **--update**
-- **--extra**
 - **--dev**
 - **--debug**
 
@@ -183,8 +171,6 @@ The `Logicytics` project is organized into several directories, each serving a d
 
 - **MODS**: Features third-party tools or scripts that extend the functionality of Logicytics.
 
-- **EXTRA**: Contains additional resources, such as extra features or tools that can be used in conjunction with Logicytics.
-
 <details>
   <summary>Click to expand for projects structure</summary>
 
@@ -215,8 +201,6 @@ The `Logicytics` project is organized into several directories, each serving a d
 │    │    ├─── /v3 [Includes model trainer and generator, v3]
 │    │    └─── # Contains the actual vectorizer and model file's #
 │    └─── # THE ACTUAL CODE #
-├─── /EXTRA
-│    └─── # ZIPPED EXTRA FEATURES #
 └─── /MODS
      └─── # Contains the mods for the project [You can add your own mods here] #
 
