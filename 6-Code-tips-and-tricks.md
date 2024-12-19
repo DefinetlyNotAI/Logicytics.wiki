@@ -84,10 +84,9 @@ if __name__ == "__main__":
 log.newline()
 ```
 
-This can work with the above two features, and doesn't actually need DEBUG to be true,
-
 > [!NOTE]
-> This creates a new line with separators for both the terminal AND log file,
+> This can work with the above two features, and doesn't actually need DEBUG to be true,
+> it creates a new line with separators for both the terminal AND log file,
 
 ### Log Decorator
 Any function can use this new decorator, by using the following code:
@@ -111,11 +110,11 @@ An example of how it works can be seen in `_MOD_SKELETON.py`
 
 Although this will fail and not work if you don't follow its proper initialisation:
 
-- It must initialised `log` properly
-- The function must be a main function, not a side-function - as in, `do_this` can use this decorator, while `__do_this_part` shouldn't as it help's the function `do_this` continue
+- It requires `log` to be initialised properly
+- The function must be a main function, not a side-function - as in, `do_this` can use this decorator, while `__do_this_part` shouldn't as it help's the function `do_this` continue its work, aka don't use the decorators for helper functions.
 - It must be the last decorator, so if there is more than 1 decorator, the line order, it should be last (i.e it should execute the function first)
 
-Example of a **don't**:
+Example of a **don't** script:
 ```python
 # DONT: Used a wild import, this is not advised
 from logicytics import *
@@ -138,11 +137,12 @@ main()
 
 > [!TIP]
 > Do use this as it really will help in debugging and optimisation's in the long run.
+> Check out `_MOD_SKELETON.py` to see the **Do's** in coding.
 
 ## Custom Libraries
 
 Many custom libraries are used to reduce redundancy - they are more of a local python file that is imported.
-The always start with the prefix `__lib_` and are `.py` files inside the module `logicytics`
+They are `.py` files inside the module `logicytics` (aka the directory `CODE/logicytics`)
 
 They hold very powerful and useful values, to learn more about their documentation,
 
@@ -176,23 +176,25 @@ They hold very powerful and useful values, to learn more about their documentati
 > [!NOTE]  
 > Only functions that are useful for development is shown here
 
-| Class.Method_Name                             | Description                                                                                                                                          | Argument use case                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| FileManagement.open_file(file, use_full_path) | <p>Opens a file or folder in default application, usually read mode, does not execute it</p>                                                         | <p>`file: str` -> Relative or complete path must be used, if no file extension is given it will consider it as a directory <br> `use_full_path: bool` -> If the file variable is a full static path, place True, defaults to False </p>                                                                                                                                                                                                                                                                                                                                                                       |
-| Actions.unzip(zip_path)                       | <p>Unzips a ZIP file given simply</p>                                                                                                                | <p>`zip_path: str` -> Relative or complete path must be used, file extension should be `.zip` - Not really recommended to use - </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Actions.run_command(command)                  | <p>Runs a command and auto parses, decodes and returns the command’s value, useful to execute shell commands - Don't use this for file execution</p> | <p>`command: str` -> Must be complete command like what you type on the shell itself </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Execute.script(script_path)                   | <p>Executes the script and returns all its output, auto-parses and decodes and attempts unblocking scripts</p>                                       | <p>`script_path: str` -> Only the file name or the dynamic file name and its path from the CODE directory, don't use full paths or full code.<br> **`Returns`**: `list[list[str]] or None` -> If it's Python, it automatically returns None; if not, it returns the output in a 2D list, to auto parse the logging. After executing this, use `Log().execute_log_parse(OUTPUT_OF_THIS_FUNCTION)` to actually get the log printed out in console etc, Although it must use the [conventional printing rule's #6a](https://github.com/DefinetlyNotAI/Logicytics/wiki/6-Coding-Standards#6b-log-printing-rules)</p> |
-| Check.uac()                                   | <p>Checks if the UAC is disabled or not -> bool</p>                                                                                                  | <p>N/A </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Check.admin()                                 | <p>Checks if running as admin or not -> bool</p>                                                                                                     | <p>N/A </p>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Class.Method_Name               | Description                                                                                                         | Argument Use Case                                                                                                                                                                                                                                  |
+|---------------------------------|---------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Check.admin()                   | Checks if the current user has administrative privileges.                                                           | None                                                                                                                                                                                                                                             |
+| Check.execution_policy()        | Checks if PowerShell execution policy is set to unrestricted.                                                       | None                                                                                                                                                                                                                                             |
+| Check.uac()                     | Checks if User Account Control (UAC) is enabled on the system.                                                      | None                                                                                                                                                                                                                                             |
+| Check.sys_internal_zip()        | Extracts the SysInternal_Suite zip file if it exists and is not ignored.                                             | None (checks for files and extracts the zip if conditions are met). Raises an exception if an error occurs during the extraction process.                                                                                                        |
+| Execute.script(script_path)     | Executes a script file based on its extension. Handles Python and PowerShell scripts differently.                   | `script_path (str)`: Path of the script to execute. `.py` scripts are run as Python scripts, `.ps1` scripts are unblocked and executed, and others are processed for specific message parsing.                                                     |
+| Execute.command(command)        | Runs a command in a subprocess and returns the output as a string.                                                  | `command (str)`: Command to be executed. The method captures and returns the command's standard output.                                                                                                                                          |
+| FileManagement.open_file(file, use_full_path) | Opens a specified file using its default application in a cross-platform manner.                                     | `file (str)`: Path of the file to open. `use_full_path (bool)`: If `True`, uses the full path; otherwise, resolves to the real path.                                                                                                             |
+| FileManagement.mkdir()              | Creates directories for logs, backups, and data storage.                                                          | None                                                                                                                                                                                                                                             |
+| FileManagement.Zip.and_hash(path, name, flag) | Zips files, generates a SHA256 hash, and moves the files.                                                           | `path (str)`: Directory containing files. `name (str)`: Base name for output files. `flag (str)`: Flag to include in the output file name. Returns a tuple with success messages or an error message.                                             |
+| Get.list_of_files(directory, extensions, append_file_list) | Retrieves a list of files in the specified directory with the specified extensions.                                        | `directory (str)`: Path of the directory to search. `extensions (tuple|bool)`: Extensions to filter files or `True` for all files. `append_file_list (list)`: Existing list to append filenames.                                         |
+| Get.config_data()                     | Retrieves configuration data from the `config.ini` file.                                                                | None. Returns a tuple: `log_level (str)`, `version (str)`, `files (list[str])`, and `delete_old_logs (bool)`.                                                                                                                          |
 
 > [!IMPORTANT]
 > The `Execute.script(script_path)` is finicky with it's return statements for logging, and so I advice using it as follows `Log().parse_execution(Execute.script(script_path))`
 
-> [!WARNING]
-> The reason `Actions.unzip(zip_path)` is unrecommended is because it may unzip files it shouldn't, and hasn't been tested outside its use-case
-
 > [!TIP]  
->  We have omitted the `__lib_log.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
+>  We have omitted the `Logger.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
 check it out to understand more on the custom logging mechanism - Here is the direct [documentation of the class Log](https://github.com/DefinetlyNotAI/AlgoPy/blob/b72d92a047096fe99be385d81b8d5cf1fefa093b/algopy.py#L126).
 This project has made minor modifications on it though, these minor modification can be found [here](https://github.com/DefinetlyNotAI/Logicytics/wiki/6-Code-tips-and-tricks#custom-log-class).
 
