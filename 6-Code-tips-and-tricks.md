@@ -172,8 +172,7 @@ They hold very powerful and useful values, to learn more about their documentati
 
 > [!NOTE]  
 > These do not have the custom `log.function` decorator, and so will not produce the debug logs for them
-
-> [!NOTE]  
+>
 > Only functions that are useful for development is shown here
 
 | Class.Method_Name               | Description                                                                                                         | Argument Use Case                                                                                                                                                                                                                                  |
@@ -187,7 +186,7 @@ They hold very powerful and useful values, to learn more about their documentati
 | FileManagement.open_file(file, use_full_path) | Opens a specified file using its default application in a cross-platform manner.                                     | `file (str)`: Path of the file to open. `use_full_path (bool)`: If `True`, uses the full path; otherwise, resolves to the real path.                                                                                                             |
 | FileManagement.mkdir()              | Creates directories for logs, backups, and data storage.                                                          | None                                                                                                                                                                                                                                             |
 | FileManagement.Zip.and_hash(path, name, flag) | Zips files, generates a SHA256 hash, and moves the files.                                                           | `path (str)`: Directory containing files. `name (str)`: Base name for output files. `flag (str)`: Flag to include in the output file name. Returns a tuple with success messages or an error message.                                             |
-| Get.list_of_files(directory, extensions, append_file_list) | Retrieves a list of files in the specified directory with the specified extensions.                                        | `directory (str)`: Path of the directory to search. `extensions (tuple|bool)`: Extensions to filter files or `True` for all files. `append_file_list (list)`: Existing list to append filenames.                                         |
+| Get.list_of_files(directory, extensions, append_file_list, exclude_files) | Retrieves a list of files in the specified directory with the specified extensions.                                        | `directory (str)`: Path of the directory to search. `extensions (tuple or bool)`: Extensions to filter files or `True` for all files. `append_file_list (list)`: Existing list to append filenames. `exclude_files (list)`: The files to exclude from return                                         |
 | Get.config_data()                     | Retrieves configuration data from the `config.ini` file.                                                                | None. Returns a tuple: `log_level (str)`, `version (str)`, `files (list[str])`, and `delete_old_logs (bool)`.                                                                                                                          |
 
 > [!IMPORTANT]
