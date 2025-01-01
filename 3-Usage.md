@@ -5,9 +5,9 @@ to software development, system management, and data processing.
 It offers a wide range of functionalities through command-line flags, 
 allowing users to customize their experience according to their needs.
 
-## Flags
+# Flags
 
-### General Usage
+## General Usage
 
 Flags are command-line arguments that modify the behaviour of the `Logicytics.py` script.
 They provide a flexible way to execute specific parts of the program or alter its default behaviour.
@@ -21,7 +21,7 @@ python Logicytics.py --help
 
 This command would run help menu of Logicytics.
 
-### Specific Flags
+## Specific Flags
 
 ```bash
 Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vulnscan-ai] 
@@ -127,7 +127,7 @@ Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vul
 </table>
 </details>
 
-### Flags Compatibility and Restrictions
+## Flags Compatibility and Restrictions
 Standalone System flags (cannot be combined with others - Are part of the System tools of Logicytics):
 - **--backup**
 - **--restore**
@@ -161,7 +161,35 @@ By carefully selecting the appropriate flags based on your current needs and ens
 you can tailor the script's behaviour to fit your specific requirements,
 whether for development, debugging, system management, or data processing tasks.
 
-## File Structure
+## Flag Suggestion System (Version 3.2.0+)
+
+The Flag.py module has introduced a revamped feature to enhance the user experience by guiding them when incorrect flags are inputted. This system follows a structured three-step process:
+
+### **Step 1: Difflib Matching**
+
+- The system evaluates the incorrect input using the `difflib` library to identify the closest matching flag.
+- If a match is found with an accuracy above the default threshold (30%), a "Did you mean" suggestion is provided with the corrected flag.
+- If the accuracy falls below the threshold, the process moves to Step 2.
+
+### **Step 2: Flag Description Matching**
+
+- Users are prompted to describe their intended action.
+- Using a `Sentence Transformer` model, the system matches the user-provided description with the predefined flag descriptions.
+- If a suitable match is found with an accuracy above the threshold (default 30%), the corresponding flag is suggested.
+- If no match meets the threshold, the process advances to Step 3.
+
+### **Step 3: Historical Context Matching** *(Experimental)*
+
+- If history tracking is enabled, the system reviews previous user actions.
+- It uses cosine similarity to compare the current description with past descriptions to find a match.
+- If a match is identified, the system suggests the flag, highlighting the specific historical context used for the recommendation.
+- If accuracy remains below the threshold (default 30%) or no relevant match is found, the system declares the flag "Invalid" and displays the `Logicytics` help menu.
+
+---
+
+This multi-step approach ensures a smoother and more intuitive experience for users, particularly those unfamiliar with flag usage.
+
+# File Structure
 
 The `Logicytics` project is organized into several directories, each serving a distinct purpose:
 
@@ -208,7 +236,7 @@ The `Logicytics` project is organized into several directories, each serving a d
 
 </details>
 
-## Access Directory
+# Access Directory
 
 The `ACCESS` directory is crucial for monitoring the progress and results of Logicytics operations.
 
