@@ -99,10 +99,10 @@ Below you can see how the project works in a very simplified view:
 `Made in v3.1.0`
 
 Below you may also see the module's themselves, both for Logicytics and its module/library:
-`Made in v3.1.2`
+`Made in v3.3.0`
 
 ### Logicytics.py
 ![Logicytics](https://github.com/user-attachments/assets/213ecbe2-cfaf-4409-9e1f-b2c0d0b8fd10)
 
 ### Logicytics Module/Library
-![Logicytics_module](https://github.com/user-attachments/assets/ca71cf2a-40d5-44d1-86ea-6f6e77ac61d5)
+![logicytics](https://github.com/user-attachments/assets/aaae674d-7d6d-4938-a9df-a561198d2a66)
