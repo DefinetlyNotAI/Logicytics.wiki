@@ -5,6 +5,33 @@
 Logicytics is an innovative project designed to streamline data collection operations
 in logistics management. It aims to provide a comprehensive solution for tracking,
 analysing, and optimizing logistical processes.
+## Link Index
+
+Access additional resources and important documentation related to Logicytics:
+
+- [Plans](https://github.com/DefinetlyNotAI/Logicytics/blob/main/PLANS.md)  
+  Explore future plans for Logicytics, including projected release timelines.
+
+- [License](https://github.com/DefinetlyNotAI/Logicytics/blob/main/LICENSE)  
+  Review our Creative Commons Attribution 4.0 International License.
+
+- [README](https://github.com/DefinetlyNotAI/Logicytics/blob/main/README.md)  
+  A must-read summary covering the use case and foundational ideas of Logicytics.
+
+- [Security Policy](https://github.com/DefinetlyNotAI/Logicytics/blob/main/SECURITY.md)  
+  Learn about our vulnerability handling, supported versions, and security coverage.
+
+- [Developer Contributing Guidelines](https://github.com/DefinetlyNotAI/Logicytics/blob/main/CONTRIBUTING.md)  
+  Essential guidelines for developers contributing to Logicytics.  
+  - [Developer Certificate of Origin](https://github.com/DefinetlyNotAI/Logicytics/blob/main/DCO.md)  
+    Understand the Developer Certificate of Origin (DCO) followed by our contributors.
+
+- [Logicytics Credit](https://github.com/DefinetlyNotAI/Logicytics/blob/main/CREDITS.md)  
+  Meet the team and individuals who built Logicytics.
+
+- [Code of Conduct](https://github.com/DefinetlyNotAI/Logicytics/blob/main/CODE_OF_CONDUCT.md)  
+  Read our Contributor Covenant Code of Conduct to understand community expectations.
+
 
 ## Getting Started
 
@@ -18,7 +45,7 @@ analysing, and optimizing logistical processes.
 ## Contributing
 We believe in the power of community. 
 Whether you're a developer wanting to contribute to the codebase or a user with feedback,
-we welcome you to join us. Check out our [contribution guidelines](5-Contribution-Guidelines) for more information.
+we welcome you to join us. Check out our [contribution guidelines](https://github.com/DefinetlyNotAI/Logicytics/wiki/5-How-to-Contribute) for more information.
 
 ## Contact Us
 
