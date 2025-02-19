@@ -1,1 +1,1 @@
-Wiki Last Updated on version `3.3.0` of Logicytics on day `02-01-2025`.
+Wiki Last Updated on version `3.4.0` of Logicytics on day `19-02-2025`.
