@@ -185,9 +185,9 @@ The Flag.py module has introduced a revamped feature to enhance the user experie
 - If a match is identified, the system suggests the flag, highlighting the specific historical context used for the recommendation.
 - If accuracy remains below the threshold (default 30%) or no relevant match is found, the system declares the flag "Invalid" and displays the `Logicytics` help menu.
 
----
-
 This multi-step approach ensures a smoother and more intuitive experience for users, particularly those unfamiliar with flag usage.
+
+---
 
 # File Structure
 
@@ -220,12 +220,12 @@ The `Logicytics` project is organized into several directories, each serving a d
 │         └─── # Contains your normal logs #
 ├─── /CODE
 │    ├─── /logicytics [You may ignore this, includes libraries custom to Logicytics]
+│    │    └─── # USER HISTORY - ZIPPED - GENERATED FILE #
 │    ├─── /SysInternal_Suite
 │    │    ├─── # SYS INTERNAL EXE - ZIPPED #
 │    │    └─── # You may add your .sys.ignore file here to not use the EXE/unzip it #
 │    ├─── /VulnScan
 │    │    ├─── /tools [Includes a bunch of tools to help train the models]
-│    │    ├─── /v2-deprecated [Includes model trainer and generator, v2 deprecated]
 │    │    ├─── /v3 [Includes model trainer and generator, v3]
 │    │    └─── # Contains the actual vectorizer and model file's #
 │    └─── # THE ACTUAL CODE #
