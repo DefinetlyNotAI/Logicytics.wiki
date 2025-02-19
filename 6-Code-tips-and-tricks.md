@@ -12,7 +12,7 @@ and some special functions that can be used to make your life easier.
 For more professionals who can understand how the project wrapper actually works,
 you may utilise special mechanism's
 
-To use Logs with its special settings, just modify the `log = Log()` line of code with any of the following parameters in dictionary format:
+To use Logs with its special settings, just add a `log = Log()` line of code with any of the following parameters in dictionary format:
 ```python
 from logicytics import log, DEBUG
 
@@ -40,7 +40,7 @@ from logicytics import log
 > `Log()` is the default settings, you can change it to your liking - Using `{"log_level": DEBUG}` etc.
 
 ### Text based logging
-If for some reason you need to log something, but cant hardcode the log type, 
+If for some reason you need to log something, but can't hardcode the log type, 
 and may use a string for that purpose, then use the following line:
 
 ```python
@@ -153,7 +153,7 @@ They hold very powerful and useful values, to learn more about their documentati
 </table>
 
 
-#### Custom Classes and Functions
+### Custom Classes and Functions
 
 > [!NOTE]  
 > These do not have the custom `log.function` decorator, and so will not produce the debug logs for them
@@ -178,6 +178,14 @@ They hold very powerful and useful values, to learn more about their documentati
 >  We have omitted the `Logger.py` documentation as its from the repo [AlgoPy](https://github.com/DefinetlyNotAI/AlgoPy), 
 check it out to understand more on the custom logging mechanism - Here is the direct [documentation of the class Log](https://github.com/DefinetlyNotAI/AlgoPy/blob/b72d92a047096fe99be385d81b8d5cf1fefa093b/algopy.py#L126).
 This project has made many modifications on it though, these modification can be found [here](https://github.com/DefinetlyNotAI/Logicytics/wiki/6-Code-tips-and-tricks#custom-log-class).
+
+### Custom Exceptions
+
+A new exception added was `ObjectLoadError`,
+You can use this exception to show an error occurred with loading an object, Its very broad and suits many use cases.
+
+> [!NOTE]
+> It is still _experimental_ and may still be removed
 
 # Credits
 
