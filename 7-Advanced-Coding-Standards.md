@@ -108,10 +108,7 @@ Example:
 
 ```python
 from typing import Dict, Any, List
-from logicytics import Log, DEBUG
-
-if __name__ == "__main__":
-    log = Log({"log_level": DEBUG})
+from logicytics import log, DEBUG
 
 
 def process_log_file(file_path: str) -> Dict[str, Any]:
@@ -245,10 +242,8 @@ Example:
 ```python
 import socket
 from typing import Dict, Any
-from logicytics import Log, DEBUG
+from logicytics import log, DEBUG
 
-if __name__ == "__main__":
-    log = Log({"log_level": DEBUG})
 
 def collect_network_stats():
     try:
@@ -299,14 +294,14 @@ def process_validated_data(validated_data: Dict[str, Any]) -> Dict[str, Any]:
 
 ### 6b. Log Printing Rules
 
-- **Python Users**: Utilize in-built class `__lib_class.py` for colored output and structured logging. Avoid using `print()`; for newline characters, use `log.newline()` instead.
+- **Python Users**: Utilize in-built library for colored output and structured logging. Avoid using `print()`; for newline characters, use `log.newline()` instead.
 - **Other Languages**: Start messages with appropriate keywords (`INFO:`, `WARNING:`, `ERROR:`, `CRITICAL:`) followed by the message. For example, `"INFO: Your Message"`.
 
 ## 7. Version Control
 
 - Use Git for tracking changes
 - Create feature branches for new features or bug fixes
-- Use descriptive commit messages following the Conventional Commits format
+- Use descriptive commit messages.
 - Include relevant issue numbers in commit messages when applicable
 
 Example commit message:
@@ -382,18 +377,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 Example module documentation:
 
 ```python
-"""
-Module for handling network-related operations.
-
-Classes:
-    NetworkInterface: Represents a network interface.
-    PacketSniffer: Sniffs packets on a given interface.
-
-Functions:
-    get_network_interfaces(): Returns a list of available network interfaces.
-    ping_host(host: str): Pings a host and returns the result.
-"""
-
 from typing import List
 
 
