@@ -150,6 +150,10 @@ They hold very powerful and useful values, to learn more about their documentati
     <td>CURRENT_FILES</td>
     <td>You may ignore this as they can't help you develop anything, its used by the debugger to check if your files are intact</td>
   </tr>
+  <tr>
+    <td>CONFIG</td>
+    <td>Very useful, CONFIG is already a variable configurated with the config.ini file, so use it as you use `config`, `CONFIG.read()` for example</td>
+  </tr>
 </table>
 
 
