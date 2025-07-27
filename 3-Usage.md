@@ -25,7 +25,7 @@ This command would run help menu of Logicytics.
 
 ```bash
 Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vulnscan-ai] 
-                    [--minimal] [--performance-check] [--debug] [--backup]
+                    [--minimal] [--performance-check] [--debug] [--usage]
                      [--update] [--dev] [--reboot] [--shutdown] [--webhook] [--restore]
 ```
 
@@ -90,8 +90,8 @@ Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vul
     <td>Generates a special log file for bug reporting</td>
   </tr>
   <tr>
-    <td><strong>--backup</strong></td>
-    <td>Backs up Logicytics files to the ACCESS/BACKUPS directory</td>
+    <td><strong>--usage</strong></td>
+    <td>Detailed stats report on all flag usages</td>
     <td>Use on your own device only</td>
   </tr>
   <tr>
@@ -129,7 +129,7 @@ Logicytics.py [-h] [--default] [--threaded] [--modded] [--depth] [--nopy] [--vul
 
 ## Flags Compatibility and Restrictions
 Standalone System flags (cannot be combined with others - Are part of the System tools of Logicytics):
-- **--backup**
+- **--usage**
 - **--restore**
 - **--update**
 - **--dev**
@@ -205,8 +205,6 @@ The `Logicytics` project is organized into several directories, each serving a d
 ```
 /Logicytics
 ├─── /ACCESS # Generates after execution #
-│    ├─── /BACKUP
-│    │    └─── # Contains the backups of the project in case of restoration later on #
 │    ├─── /DATA
 │    │    ├─── /Hashes
 │    │    │    └─── # Contains the hashes of the zipped files #
@@ -244,9 +242,6 @@ The `LOGS` subdirectory contains the most recent debugger logs,
 which can be invaluable for diagnosing issues or understanding the behaviour of the script. 
 
 The `DATA` subdirectory holds all compressed files produced by Logicytics as well as hashes, 
-
-Finally, the subdirectory `BACKUP` has the backups required, 
-providing a centralized location for managing these resources.
 
 By thoroughly understanding and utilizing these sections and flags, 
 users can maximize the efficiency and effectiveness of `Logicytics.py`,
