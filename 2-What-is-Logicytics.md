@@ -87,22 +87,3 @@ By providing this comprehensive overview,
 Logicytics stands as a valuable asset in the field of digital forensics and cybersecurity investigations.
 Its ability to collect and organize vast amounts of system data makes it an essential tool
 for professionals seeking to uncover hidden information and reconstruct complex digital events.
-
-## How it works?
-
-> [!NOTE]
-> This was made in `Draw.io`
-
-Below you can see how the project works in a very simplified view:
-
-![Drawio Logicytics](https://github.com/user-attachments/assets/e6bbf847-99d9-488c-b29c-40dea6fb4bfe)
-`Made in v3.1.0`
-
-Below you may also see the module's themselves, both for Logicytics and its module/library:
-`Made in v3.3.0`
-
-### Logicytics.py
-![Logicytics](https://github.com/user-attachments/assets/213ecbe2-cfaf-4409-9e1f-b2c0d0b8fd10)
-
-### Logicytics Module/Library
-![logicytics](https://github.com/user-attachments/assets/aaae674d-7d6d-4938-a9df-a561198d2a66)
