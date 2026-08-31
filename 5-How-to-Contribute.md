@@ -1,133 +1,42 @@
----
+# How to contribute
 
-# Logicytics Contributors
+Read the repository [CONTRIBUTING.md](https://github.com/DefinetlyNotAI/Logicytics/blob/main/CONTRIBUTING.md), [DCO](https://github.com/DefinetlyNotAI/Logicytics/blob/main/DCO.md), security policy, and the contract document related to your change before editing.
 
-Contributors are essential to the growth and success of open-source projects like Logicytics.
-They come in various forms, each contributing uniquely to enhance the tool's capabilities and user experience.
+## Development setup
 
-## Types of Contributors
+```powershell
+git clone https://github.com/DefinetlyNotAI/Logicytics.git
+cd Logicytics
+python -m logicytics preflight
+python -m unittest discover -v
+```
 
-### 1. Functionality Adders
+The core has no third-party runtime dependency. Work in a focused branch, preserve unrelated changes, and use conventional commits. Each commit should contain one coherent feature, fix, refactor, test, or documentation theme with a clear body explaining behavior and verification.
 
-These contributors introduce new features and functionalities to Logicytics. 
-Their contributions often require:
+## Choose the correct layer
 
-- Deep understanding of the project's architecture
-- Innovative thinking to expand software capabilities
-- Usually, Collaboration with existing team members to integrate new features seamlessly
+- Collector behavior belongs in one module under `core/<specialty>/` or `plugins/`.
+- Identity, capability, sensitivity, scheduling, cost, and output declarations belong in collector metadata.
+- Configuration parsing belongs in `logicytics/configuration.py` and must update the complete configuration contract.
+- Host operations belong behind injectable platform adapters.
+- Planning and authorization decisions belong in the planner, not collectors.
+- Workspaces, worker lifecycle, cancellation, and resource enforcement belong in runtime.
+- Evidence registration belongs in the artifact writer; packaging consumes only the finalized manifest catalog.
 
-Examples of contributions from Functionality Adders might include:
+Do not introduce a second engine, shared collector output directory, untyped result, direct host-process shortcut, hidden capability, or fallback that bypasses preflight.
 
-- Implementing new data collection modules
-- Developing advanced analysis tools
-- Integrating Logicytics with other popular forensic software
-- Adding MODS to the project
+## Collector changes
 
-### 2. Code Cleaners
+A core file owns exactly one collector class and primary job. Split separate privileges, sensitivities, capabilities, timeouts, outputs, or failure policies into separate IDs. Preserve prepare/collect/finalize/cleanup signatures, cooperative cancellation, deterministic results, and stable output contracts.
 
-Code cleaners focus on improving the existing Logicytics codebase. Their contributions typically involve:
+Every collector must pass static preflight and an isolated runtime probe without validation-time side effects. Add focused tests for success, expected absence/access denial, malformed host data, cancellation, and artifact bytes. Update the mode matrix and output documentation when membership or outputs change.
 
-- Refactoring complex code structures
-- Optimizing performance-critical sections
-- Ensuring adherence to Python best practices and coding standards
+## Plugins and MODs
 
-Code Cleaners play a crucial role in maintaining Logicytics' efficiency and maintainability over time.
+Extensions remain opt-in. Plugins implement the typed class contract. MODs require strict `.mod.json` sidecars and run through explicit Python, PowerShell, batch, or executable adapters. Declare every capability and media type. Never assume an invalid unselected extension can weaken core validation.
 
-### 3. QoL Enhancers
+## Verification and pull requests
 
-Quality of Life (QoL) enhancers focus on improving the usability and enjoyment of Logicytics 
-without necessarily adding new features. Their contributions might include:
+Run focused tests while editing, then all applicable release gates from [[Debugging and diagnostics|4-Debugging-&-Diagnostics]]. A broad change is not verified by a narrow unit test. Live Windows behavior requires the Windows integration suite; output-format changes require exact/golden evidence; configuration changes require parser-backed documentation tests.
 
-- Basic Improvements to enhance user experience
-- Streamlining workflows within the application
-- Maintaining a clean and intuitive GitHub repository
-
-QoL Enhancers contribute significantly to making Logicytics more accessible and effective for its users.
-
-### 4. Bug Fixers
-
-Bug fixers focus on identifying and resolving issues within the Logicytics codebase. 
-Their contributions are crucial for:
-
-- Maintaining stability and reliability of the tool
-- Improving overall user experience by eliminating frustrating errors
-- Ensuring compatibility across different Windows versions (mostly 10 and 11) and hardware configurations
-- Fixes that significantly impact overall performance or stability
-
-### 5. Documentation Specialists
-
-Documentation specialists focus on creating and updating comprehensive documentation for Logicytics. 
-Their contributions include:
-
-- Writing clear, concise user guides
-- Updating the project's README and wiki pages on every major or minor release
-- Maintaining up-to-date release notes and changelogs
-
-Good documentation is essential for onboarding new users and facilitating collaboration among contributors.
-
-### 6. Community Supporters
-
-Community supporters contribute by engaging with other users and potential contributors. 
-Their activities might include:
-
-- Answering questions on GitHub issues or forums.
-- Providing support through issues.
-
-Community supporters help build and sustain interest in the project, 
-attracting new contributors and users.
-
-> [!NOTE]
-> Contributors may fall into multiple categories based on their contributions, they also may not fall into any.
-
-## Contribution Tips
-
-Logicytics welcomes contributions from individuals with various skill levels and backgrounds. To contribute:
-
-1. Fork the repository on GitHub
-2. Choose an area you'd like to contribute to (new feature, bug fix, etc.)
-3. Make your changes and commit them
-4. Open a pull request describing your contribution
-5. Engage with the review process and address any feedback
-
-Remember to follow the project's contributing guidelines and code of conduct when making contributions.
-
-Contributors who wish to register their contributions properly should use the `--dev` flag 
-when running Logicytics. 
-This ensures proper attribution and tracking of contributions within the project's ecosystem.
-Then just follow the instructions [below](#how-to-contribute) to get more specific details.
-
----
-
-# How to Contribute
-
-Contributing to open-source projects is a rewarding way to give back to the community
-while enhancing your skills. Here's how you can get started:
-
-1. **Fork the Repository**: Visit the project's GitHub page and click on the 'Fork' button in the top right corner. This creates a copy of the repository in your GitHub account.
-
-2. **Clone the Repository**: Clone the forked repository to your local machine using Git. Open your terminal or command prompt and run:
-   ```bash
-   git clone https://github.com/DefinetlyNotAI/Logicytics.git
-   ```
-3. **Create a New Branch**: It's good practice to create a new branch for your changes. This keeps the main branch clean and makes merging easier. Run:
-   ```bash
-   git checkout -b feature/your-feature-description
-   ```
-   Replace `your-feature-description` with your feature description.
-
-4. **Make Your Changes**: Navigate through the files and make your contributions. Remember to adhere to the project's coding standards and practices outlined below.
-
-5. **Commit Your Changes**: After making your changes, stage them for commit. Then, commit with a meaningful message:
-   ```bash
-   git add.
-   git commit -m "Your descriptive commit message"
-   ```
-
-6. **Push Your Changes**: Push your committed changes to your forked repository on GitHub:
-   ```bash
-   git push origin feature/your-feature-description
-   ```
-
-7. **Open a Pull Request (PR)**: Go to your forked repository on GitHub, switch to your feature branch, and click 'New pull request'. Fill out the form, describing your changes and why they should be included. Submit the PR for review.
-
----
+Pull requests should state the problem, focused result, contract impact, exact commands/results, and any intentionally unverified host probe. Never attach credentials, private evidence, generated run data, or unredacted logs.

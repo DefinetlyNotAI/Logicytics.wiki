@@ -1,1 +1,1 @@
-Wiki Last Updated on version `3.5.1` of Logicytics on day `27-07-2025`.
+Logicytics wiki synchronized with version `4.0.0` on 2026-08-31 · [Repository](https://github.com/DefinetlyNotAI/Logicytics) · [Security](https://github.com/DefinetlyNotAI/Logicytics/blob/main/SECURITY.md)

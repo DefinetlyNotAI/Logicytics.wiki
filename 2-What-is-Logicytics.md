@@ -1,89 +1,41 @@
-# Logicytics Overview
+# What is Logicytics?
 
-Logicytics is a specialized software tool designed for collecting
-and harvesting a broad spectrum of data from Windows systems. 
-This tool plays a crucial role in forensic investigations, 
-allowing investigators to analyze system activities, identify potential security breaches, 
-and reconstruct events leading up to incidents.
+Logicytics 4.0 collects authorized Windows system data, records exactly what happened, and exports registered evidence in a verifiable package. It is intended for diagnostics, incident response, inventory, troubleshooting, and forensic workflows where predictable provenance matters.
 
-## Key Features
+## The v4 run model
 
-### Comprehensive Data Collection
+Before collection, Logicytics loads a bounded configuration, performs strict static and isolated runtime preflight, resolves profile membership and dependencies, checks capability approvals, and produces a deterministic plan fingerprint. No collector starts until authorization and privilege requirements are satisfied.
 
-Logicytics is engineered to gather a wide array of data types, including:
+Each selected collector then receives:
 
-- System logs
-- Application data
-- Network traffic information
-- User activity records
-- File system metadata
-- Registry entries
-- Passwords and Sensitive Information
+- a dedicated process and private workspace;
+- a run-owned cancellation marker and structured event channel;
+- only its validated configuration settings;
+- an artifact writer that enforces paths, media types, file counts, and byte limits; and
+- explicit lifecycle stages: prepare, collect, finalize, and cleanup.
 
-This ensures that investigators have access to a comprehensive dataset for their analysis.
+Terminal results are `succeeded`, `partial`, `skipped`, `cancelled`, or `failed`. Optional Windows feature absence and permission denial remain visible; one collector failure does not abort unrelated work.
 
-### Python-Based Development
+## Collector surface
 
-Being a Python-based project, Logicytics benefits from:
+The 66 core collectors cover system and hardware inventory, processes and memory, filesystems, networking and packets, Wi-Fi, Bluetooth, USB, browser data, registry, event logs, storage, BitLocker, media, SSH material, diagnostics, and bounded legacy-evidence import. Integrations include PowerShell, CIM/WMI, optional WMIC, registry, Windows event logs, BitLocker, Win32 privilege APIs, networking, and optional Sysinternals.
 
-- Flexibility in development and customization
-- Readability of the codebase
-- Extensive library support offered by Python
+The exact current collector and mode matrix is machine-readable:
 
-This allows for easy integration with other tools and libraries 
-commonly used in the field of digital forensics.
+```powershell
+python -m logicytics --modes
+```
 
-### Output Flexibility
+## Evidence integrity
 
-The tool outputs collected data into a ZIP file, making it convenient for:
+Collectors cannot publish arbitrary files. Evidence must be registered from the collector workspace and match declared output names and MIME types. The engine records SHA-256, size, provenance, timestamps, evidence kind, and ownership in the run manifest.
 
-- Storage
-- Transfer between systems
-- Importing into forensic analysis tools for further examination
+When packaging is enabled, each run creates a verified ZIP and adjacent SHA-256 sidecar. Packages contain registered evidence and generated metadata only. Public readers revalidate schema, ownership, paths, sizes, and hashes before returning bytes.
 
-### Active Development
+## Safety boundaries
 
-Logicytics is an actively developed project, meaning that:
+Logicytics is local-first and core runtime code uses only the Python standard library. Sensitive access, filesystem reads, registry reads, subprocesses, network access, packet capture, browser data, private keys, and elevation are explicit per-collector capabilities. Selected capabilities must be approved; administrative collectors also require a live elevated process.
 
-- New features are regularly introduced
-- Improvements to existing functionality are implemented
-- Bug fixes are promptly addressed
+The supervisor bounds workers, deadlines, memory, output bytes, artifact counts, heartbeats, and process trees. Ctrl+C requests cooperative cancellation and preserves a recoverable partial report when possible.
 
-This ensures that users benefit from the latest advancements in data collection techniques
-and forensic analysis methods.
-
-## Applications in Digital Forensics
-
-Logicytics finds extensive use in various aspects of digital forensics:
-
-- Incident Response: Quickly gathering crucial data during security incidents
-- Malware Analysis: Collecting system state information for malware investigation
-- User Activity Tracking: Reconstructing user actions leading up to an incident
-- System Compromise Assessment: Identifying potential entry points and attack vectors
-
-## Technical Specifications
-
-- Operating System: Windows-based systems
-- Programming Language: Python, PowerShell, Batch and any other scripting languages that can be turned into executables
-- Output Format: ZIP archives
-- Compatibility: Various Windows versions (specific details may vary depending on the current version)
-
-## Usage Scenarios
-
-1. Corporate Security Investigations
-2. Law Enforcement Digital Forensics
-3. Incident Response Teams
-4. Cybersecurity Research and Development
-
-## Limitations and Considerations
-
-While Logicytics is a powerful tool, users should be aware of:
-
-- Legal implications of data collection
-- Potential system impact during data gathering
-- Need for proper training in forensic analysis techniques
-
-By providing this comprehensive overview, 
-Logicytics stands as a valuable asset in the field of digital forensics and cybersecurity investigations.
-Its ability to collect and organize vast amounts of system data makes it an essential tool
-for professionals seeking to uncover hidden information and reconstruct complex digital events.
+See the [complete release record](https://github.com/DefinetlyNotAI/Logicytics/blob/main/V4_RELEASE.md) and [feature status](https://github.com/DefinetlyNotAI/Logicytics/blob/main/FEATURE_STATUS.md).
